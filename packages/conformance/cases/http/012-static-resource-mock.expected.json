@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "héllo €\\nline two\\n"
+    },
+    {
+      "line": 9,
+      "level": "DEBUG",
+      "message": "200 OK () null"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "null"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "0 0 0"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "true"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Static Resource not found: <null>"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Static Resource not found: <null>"
+    }
+  ],
+  "exception": null
+}

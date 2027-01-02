@@ -1,0 +1,73 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "methods": [
+    {
+      "name": "bare",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: A unset: System.NullPointerException: Static Resource not found: <null> @28 | B no resource: System.NullPointerException: Static Resource not found: <null> @28 | C only resource: 200 OK [héllo €\\nline two\\n] hex=68c3a96c6c6f20e282ac0a6c696e652074776f0a () ct=null/null",
+      "stackTrace": "Class.Tst_StaticResourceMock.done: line 7, column 1\nClass.Tst_StaticResourceMock.bare: line 54, column 1"
+    },
+    {
+      "name": "contentTypeOverride",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: same case: 200 OK [héllo €\\nline two\\n] hex=68c3a96c6c6f20e282ac0a6c696e652074776f0a (Content-Type=application/x-mine) ct=application/x-mine/null | lower, before resource: 200 OK [héllo €\\nline two\\n] hex=68c3a96c6c6f20e282ac0a6c696e652074776f0a (content-type=application/x-lower) ct=null/application/x-lower",
+      "stackTrace": "Class.Tst_StaticResourceMock.done: line 7, column 1\nClass.Tst_StaticResourceMock.contentTypeOverride: line 90, column 1"
+    },
+    {
+      "name": "contentTypes",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: bytes: 200 OK [A��\u0000�B] hex=41fffe008042 () ct=null/null | latin: 200 OK [<a>�</a>] hex=3c613ee93c2f613e () ct=null/null | empty: 200 OK [] hex= () ct=null/null | lower name: 200 OK [héllo €\\nline two\\n] hex=68c3a96c6c6f20e282ac0a6c696e652074776f0a () ct=null/null",
+      "stackTrace": "Class.Tst_StaticResourceMock.done: line 7, column 1\nClass.Tst_StaticResourceMock.contentTypes: line 78, column 1"
+    },
+    {
+      "name": "direct",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: true 200 OK [changed] hex=6368616e676564 () ct=null/null callouts=0 | is=true | queries=0 rows=0 dml=0 | after send queries=0 rows=0 callouts=1",
+      "stackTrace": "Class.Tst_StaticResourceMock.done: line 7, column 1\nClass.Tst_StaticResourceMock.direct: line 147, column 1"
+    },
+    {
+      "name": "endpoints",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: a: 202 Taken [héllo €\\nline two\\n] hex=68c3a96c6c6f20e282ac0a6c696e652074776f0a (X-A=1) ct=null/null | b: 202 Taken [{ \"greeting\": \"hej æøå\", \"n\": 1 }\\n] hex=7b20226772656574696e67223a202268656a20c3a6c3b8c3a5222c20226e223a2031207d0a (X-A=1) ct=null/null | named: 202 Taken [A��\u0000�B] hex=41fffe008042 (X-A=1) ct=null/null | none: System.NullPointerException: Static Resource not found: <null> @30 | upper: System.NullPointerException: Static Resource not found: <null> @30 | query: System.NullPointerException: Static Resource not found: <null> @30 | slash: System.NullPointerException: Static Resource not found: <null> @30 | prefix: System.NullPointerException: Static Resource not found: <null> @30 | empty: System.NullPointerException: Static Resource not found: <null> @30 | space: System.NullPointerException: Static Resource not found: <null> @30 | callouts=10",
+      "stackTrace": "Class.Tst_StaticResourceMock.done: line 7, column 1\nClass.Tst_StaticResourceMock.endpoints: line 170, column 1"
+    },
+    {
+      "name": "full",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: A: 201 Made [{ \"greeting\": \"hej æøå\", \"n\": 1 }\\n] hex=7b20226772656574696e67223a202268656a20c3a6c3b8c3a5222c20226e223a2031207d0a (X-B=3, X-A=1, x-a=2) ct=null/null | B changed: 500 Made [héllo €\\nline two\\n] hex=68c3a96c6c6f20e282ac0a6c696e652074776f0a (X-B=3, X-A=1, x-a=2) ct=null/null",
+      "stackTrace": "Class.Tst_StaticResourceMock.done: line 7, column 1\nClass.Tst_StaticResourceMock.full: line 69, column 1"
+    },
+    {
+      "name": "missingResource",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: set ok | A missing: System.NullPointerException: Static Resource not found: Sb_NoSuch @28 | callouts=1 | multi set ok | B other endpoint: 200 OK [héllo €\\nline two\\n] hex=68c3a96c6c6f20e282ac0a6c696e652074776f0a () ct=null/null | C missing: System.NullPointerException: Static Resource not found: Sb_NoSuch @30",
+      "stackTrace": "Class.Tst_StaticResourceMock.done: line 7, column 1\nClass.Tst_StaticResourceMock.missingResource: line 114, column 1"
+    },
+    {
+      "name": "multiEdges",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: unset: System.NullPointerException: Static Resource not found: <null> @30 | replaced, no status: 200 OK [héllo €\\nline two\\n] hex=68c3a96c6c6f20e282ac0a6c696e652074776f0a () ct=null/null | null endpoint ok | null resource ok | null resource send: System.NullPointerException: Static Resource not found: <null> @30 | empty endpoint: 200 OK [héllo €\\nline two\\n] hex=68c3a96c6c6f20e282ac0a6c696e652074776f0a () ct=null/null",
+      "stackTrace": "Class.Tst_StaticResourceMock.done: line 7, column 1\nClass.Tst_StaticResourceMock.multiEdges: line 185, column 1"
+    },
+    {
+      "name": "nullArgs",
+      "outcome": "Fail",
+      "message": "System.AssertException: Assertion Failed: R: status: System.NullPointerException: Argument 1 cannot be null | code: System.NullPointerException: Argument 1 cannot be null | hname: System.NullPointerException: Argument 1 cannot be null | hvalue: System.NullPointerException: Argument 2 cannot be null | A: 200 OK [héllo €\\nline two\\n] hex=68c3a96c6c6f20e282ac0a6c696e652074776f0a () ct=null/null | res ok | B null resource: System.NullPointerException: Static Resource not found: <null> @28 | empty ok | C empty resource: System.NullPointerException: Static Resource not found:  @28",
+      "stackTrace": "Class.Tst_StaticResourceMock.done: line 7, column 1\nClass.Tst_StaticResourceMock.nullArgs: line 131, column 1"
+    },
+    {
+      "name": "uncaughtMissing",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Static Resource not found: Sb_NoSuch",
+      "stackTrace": "(System Code)\nClass.Tst_StaticResourceMock.uncaughtMissing: line 199, column 1"
+    },
+    {
+      "name": "uncaughtNone",
+      "outcome": "Fail",
+      "message": "System.NullPointerException: Static Resource not found: <null>",
+      "stackTrace": "(System Code)\nClass.Tst_StaticResourceMock.uncaughtNone: line 193, column 1"
+    }
+  ]
+}

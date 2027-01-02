@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "DeveloperName != 'lead' ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "DeveloperName NOT IN ('lead', 'x') ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Label != 'lead' ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "Label NOT IN ('lead', 'x') ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "MasterLabel != 'lead' ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "MasterLabel NOT IN ('lead', 'x') ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "PluralLabel != 'leads' ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "PluralLabel NOT IN ('leads', 'x') ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "KeyPrefix != '00q' ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "KeyPrefix NOT IN ('00q', 'x') ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "NamespacePrefix != 'BTCDEV' ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "NamespacePrefix NOT IN ('BTCDEV', 'x') ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "DurableId != 'lead' ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "DurableId NOT IN ('lead', 'x') ! System.QueryException: EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch"
+    }
+  ],
+  "exception": null
+}

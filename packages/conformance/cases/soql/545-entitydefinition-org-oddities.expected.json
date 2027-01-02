@@ -1,0 +1,298 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'sb\\_open\\_\\_c' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'Sb\\_Open\\_\\_c' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'Sb\\_Open%' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'Account%' => 10 Account AccountShare AccountHistory AccountFeed AccountChangeEvent AccountPartner AccountContactRole AccountContactRoleChangeEvent AccountCleanInfo AccountCleanInfoChangeEvent"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'Account%' LIMIT 3 => 3 Account AccountShare AccountHistory"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND InternalSharingModel != 'Private' => 4 Task Account Sb_Open__c Sb_Private__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND DeploymentStatus != 'Deployed' => 4 Account Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND NamespacePrefix != 'btcdev' => 4 Account Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND Label != 'Account' => 3 Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND IsCustomSetting != true => 4 Account Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Account' AND HelpSettingPageName = null => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Account' AND HelpSettingPageName != null => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Account' AND HelpSettingPageName = 'zzz' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') LIMIT 0 => 3 Account Contact Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') LIMIT 2 OFFSET 1 => 2 Account Contact"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') OFFSET 0 => 3 Sb_Open__c Account Contact"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Account' LIMIT 0 => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Account' OFFSET 5 => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "KeyPrefix IN ('500', '001', '00Q', '701') => 4 Campaign Account Lead Case"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Label IN ('Price Book', 'Product', 'Order Product', 'Opportunity Product', 'Account') => 5 OrderItem Account OpportunityLineItem Product2 Pricebook2"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DeveloperName IN ('Task', 'Sb_Open', 'Account', 'Sb_Hier', 'contact') => 4 Account Task Sb_Hier__c Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Sb_Open__c', 'Account') OFFSET 0 => 4 Sb_Private__c Sb_Open__c Account Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Sb_Open__c', 'Account') AND InternalSharingModel != 'x' => 4 Task Account Sb_Open__c Sb_Private__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Sb_Open__c', 'Account') AND ExternalSharingModel != 'x' => 4 Task Account Sb_Open__c Sb_Private__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Sb_Open__c', 'Account') AND ExternalSharingModel != 'Private' => 4 Task Account Sb_Open__c Sb_Private__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'Sb_Open%' => 5 Sb_Open__c Sb_Open__ChangeEvent Sb_OpenRead__c Sb_OpenRead__Share Sb_OpenRead__ChangeEvent"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'Sb_Open%' ORDER BY DeveloperName => 5 Sb_Open__c Sb_Open__ChangeEvent Sb_OpenRead__c Sb_OpenRead__Share Sb_OpenRead__ChangeEvent"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName > 'Sb_Open' AND QualifiedApiName < 'Sb_Open__d' => 5 Sb_Open__c Sb_Open__ChangeEvent Sb_OpenRead__c Sb_OpenRead__Share Sb_OpenRead__ChangeEvent"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') FOR VIEW ! System.QueryException: FOR VIEW/REFERENCE can only be used on an object where viewing is tracked"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "IsCustomizable = false AND QualifiedApiName IN ('Account', 'ApexClass') => 1 ApexClass"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "PublisherId = '<local>' AND QualifiedApiName = 'Sb_Open__c' => 1 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "PublisherId = 'System' AND QualifiedApiName = 'Account' => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Publisher.Name = '<local>' AND QualifiedApiName = 'Sb_Open__c' => 1 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND IsFeedEnabled = true => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND IsFeedEnabled = false => 3 Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') ORDER BY Label DESC, DeveloperName => 3 Account Contact Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NamespacePrefix = 'btcdev' ORDER BY QualifiedApiName => 6 btcdev__AsyncResult__c btcdev__AsyncResult__ChangeEvent btcdev__AsyncResult__Share btcdev__AsyncResultLink__c btcdev__AsyncResultLink__ChangeEvent btcdev__QueueableJobSetting__mdt"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NamespacePrefix = 'btcdev' ORDER BY QualifiedApiName DESC => 6 btcdev__QueueableJobSetting__mdt btcdev__AsyncResultLink__ChangeEvent btcdev__AsyncResultLink__c btcdev__AsyncResult__Share btcdev__AsyncResult__ChangeEvent btcdev__AsyncResult__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account', 'Pricebook2', 'OrderItem') ORDER BY Label => 5 Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account', 'Pricebook2', 'OrderItem') ORDER BY Label DESC => 5 Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account', 'Pricebook2', 'OrderItem') ORDER BY Label DESC, QualifiedApiName => 5 Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account', 'Pricebook2', 'OrderItem') ORDER BY Label, QualifiedApiName DESC => 5 Sb_Open__c Pricebook2 OrderItem Contact Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account', 'Pricebook2', 'OrderItem') ORDER BY Label DESC, MasterLabel => 5 Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account', 'Pricebook2', 'OrderItem') ORDER BY MasterLabel DESC, Label => 5 Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account', 'Pricebook2', 'OrderItem') ORDER BY QualifiedApiName DESC, Label => 5 Sb_Open__c Pricebook2 OrderItem Contact Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account', 'Pricebook2', 'OrderItem') ORDER BY DeveloperName DESC => 5 Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__c | AsyncResult | btcdev | 01I15 |  | Async Result | Async Results | ReadWrite | Private"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "Contract"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "ContractHistory"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "ContractFeed"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "AcceptedEventRelation"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "Account"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "AccountChangeEvent"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "AccountCleanInfo"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "AccountCleanInfoChangeEvent"
+    },
+    {
+      "line": 65,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "SELECT QualifiedApiName, Publisher.Name FROM EntityDefinition WHERE QualifiedApiName = 'Account' => 1 [{\"attributes\":{\"type\":\"EntityDefinition\",\"url\":\"/services/data/v68.0/sobjects/EntityDefinition/Account\"},\"QualifiedApiName\":\"Account\",\"PublisherId\":\"System\",\"Id\":\"000000000000000AAA\",\"DurableId\":\"Account\",\"Publisher\":{\"attributes\":{\"type\":\"Publisher\",\"url\":\"/services/data/v68.0/sobjects/Publisher/System\"},\"Id\":\"000000000000000AAA\",\"DurableId\":\"System\",\"Name\":\"System\"}}]"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "SELECT FIELDS(STANDARD) FROM EntityDefinition WHERE QualifiedApiName = 'Account' LIMIT 10 => 1 [{\"attributes\":{\"type\":\"EntityDefinition\",\"url\":\"/services/data/v68.0/sobjects/EntityDefinition/Account\"},\"Id\":\"000000000000000AAA\",\"DurableId\":\"Account\",\"QualifiedApiName\":\"Account\",\"DeveloperName\":\"Account\",\"MasterLabel\":\"Account\",\"Label\":\"Account\",\"PluralLabel\":\"Accounts\",\"DefaultCompactLayoutId\":\"Account.SYSTEM\",\"IsCustomizable\":true,\"IsApexTriggerable\":true,\"IsWorkflowEnabled\":true,\"IsProcessEnabled\":true,\"IsCompactLayoutable\":true,\"KeyPrefix\":\"001\",\"IsCustomSetting\":false,\"IsDeprecatedAndHidden\":false,\"IsReplicateable\":true,\"IsRetrieveable\":true,\"IsSearchLayoutable\":true,\"IsSearchable\":true,\"IsTriggerable\":true,\"IsIdEnabled\":true,\"IsEverCreatable\":true,\"IsEverUpdatable\":true,\"IsEverDeletable\":true,\"IsFeedEnabled\":true,\"IsQueryable\":true,\"IsMruEnabled\":true,\"DetailUrl\":\"/{ID}\",\"EditUrl\":\"/{ID}/e\",\"NewUrl\":\"/001/e\",\"RunningUserEntityAccessId\":\"Account.0059O00001FuvtoQAB\",\"PublisherId\":\"System\",\"IsLayoutable\":true,\"RecordTypesSupported\":{\"recordTypeInfos\":[{\"active\":true,\"available\":true,\"defaultRecordTypeMapping\":true,\"developerName\":\"Master\",\"master\":true,\"name\":\"Master\",\"recordTypeId\":\"012000000000000AAA\",\"urls\":{\"layout\":\"/services/data/v68.0/sobjects/Account/describe/layouts/012000000000000AAA\"}}]},\"InternalSharingModel\":\"ReadWrite\",\"ExternalSharingModel\":\"Private\",\"HasSubtypes\":false,\"IsSubtype\":false,\"IsAutoActivityCaptureEnabled\":false,\"IsInterface\":false}]"
+    }
+  ],
+  "exception": null
+}

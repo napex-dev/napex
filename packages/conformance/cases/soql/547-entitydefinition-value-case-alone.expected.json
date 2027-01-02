@@ -1,0 +1,78 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DeveloperName = 'lead' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DeveloperName IN ('lead', 'x') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Label = 'lead' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Label IN ('lead', 'x') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "MasterLabel = 'lead' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "MasterLabel IN ('lead', 'x') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "PluralLabel = 'leads' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "PluralLabel IN ('leads', 'x') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "KeyPrefix = '00q' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "KeyPrefix IN ('00q', 'x') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NamespacePrefix = 'BTCDEV' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NamespacePrefix IN ('BTCDEV', 'x') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId = 'lead' => 1 Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId IN ('lead', 'x') => 1 Lead"
+    }
+  ],
+  "exception": null
+}

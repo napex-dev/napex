@@ -1,0 +1,68 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "Label = 'Account' AND QualifiedApiName = 'account' => 1 Account"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "IsCustomSetting = false AND QualifiedApiName IN ('lead', 'account') => 2 Account Lead"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "KeyPrefix IN ('001', '00Q') AND DurableId IN ('lead', 'account') => 2 Account Lead"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'account' AND QualifiedApiName = 'Account' => 1 Account"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Account' AND QualifiedApiName = 'account' => 1 Account"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'account' AND DurableId = 'Account' => 1 Account"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'account' AND DurableId = 'account' => 0 "
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "DurableId = 'account' AND QualifiedApiName = 'Account' => 1 Account"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "(QualifiedApiName = 'account' OR QualifiedApiName = 'lead') AND IsCustomSetting = false => 2 Account Lead"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'acc%' AND DurableId = 'account' => 0 "
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "KeyPrefix = '001' AND DeveloperName = 'account' => 0 "
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('lead', 'account') AND QualifiedApiName != 'Lead' => 1 Account"
+    }
+  ],
+  "exception": null
+}

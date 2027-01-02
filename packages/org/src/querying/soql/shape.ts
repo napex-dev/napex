@@ -1,6 +1,6 @@
 // Shaping: the rows of a query as the SObjects the org returns, in its sort order and page, with their parents and child lists (cases soql/001, 002, 008, 009, 035).
 
-import { NotImplementedError, findChildRelationship, findField, findRelationship, newSObject, ref, relationshipType, setField, setParent, sobjectOf, type ApexObject, type FieldDescribe, type Query, type SObjectDescribe, type SObjectState } from '@napex/apex-model';
+import { NotImplementedError, findChildRelationship, findField, findRelationship, isEntityDefinition, newSObject, ref, relationshipType, setField, setParent, sobjectOf, type ApexObject, type FieldDescribe, type Query, type SObjectDescribe, type SObjectState } from '@napex/apex-model';
 import { type StoredRecord } from '../../records/index.ts';
 import { storedFieldValue } from '../../formulas/index.ts';
 import type { Answer, Asking } from '../querier.ts';
@@ -73,6 +73,8 @@ function build(at: Asking, d: SObjectDescribe, r: StoredRecord, q: Query, first:
   }
   const id = findField(d, 'Id');
   if (id) put(at, s, r, id);
+  const durableId = isEntityDefinition(d) ? findField(d, 'DurableId') : undefined;
+  if (durableId && !s.fields.has('durableid')) setField(s, durableId, storedFieldValue(at.formulas, r, durableId));
   for (const [key, { query, lookup }] of parents) {
     s.queried.add(key);
     const parent = parentRow(at, r, lookup, q.allRows);

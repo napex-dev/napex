@@ -1,5 +1,5 @@
 // Validating: every name a query writes, checked against the schema and what the user may read, before a row is read (cases soql/045, 094).
-import { ApexException, NotImplementedError, dateFunctionOf, findChildRelationship, findField, findRelationship, isCustomMetadata, relationshipType, type FieldDescribe, type Query, type SObjectDescribe } from '@napex/apex-model';
+import { ApexException, NotImplementedError, dateFunctionOf, findChildRelationship, findField, findRelationship, hiddenFromApex, isCustomMetadata, relationshipType, type FieldDescribe, type Query, type SObjectDescribe } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
 import { filterableType, groupableType, sortableType } from '../../records/index.ts';
 import { namedInFrom } from '../views/computed-views.ts';
@@ -57,7 +57,7 @@ function validate(at: Asking, d: SObjectDescribe, q: Query, found: Refusals): vo
     for (const [i, name] of path.entries()) {
       if (i === path.length - 1) {
         const field = findField(on, name);
-        if (!field) throw unknownColumn(missing(name, on.name));
+        if (!field || hiddenFromApex(on, field)) throw unknownColumn(missing(name, on.name));
         if (!at.access.canField(on, field, 'read') || hiddenLookup(at, field)) {
           found.refuse(refusal(at, refused(name, on.name)));
           found.name(at, on, field);

@@ -1,0 +1,328 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DeveloperName none => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DeveloperName selected => Sb_Open__c Pricebook2 OrderItem Contact Account"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DeveloperName unselected+name => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DeveloperName unselected => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DeveloperName unselected limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DeveloperName unselected+name limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "NamespacePrefix none => Account Contact OrderItem Pricebook2 Sb_Open__c btcdev__AsyncResult__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "NamespacePrefix selected => btcdev__AsyncResult__c Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "NamespacePrefix unselected+name => Account btcdev__AsyncResult__c Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "NamespacePrefix unselected => Account Contact OrderItem Pricebook2 Sb_Open__c btcdev__AsyncResult__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "NamespacePrefix unselected limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "NamespacePrefix unselected+name limit 2 => Account btcdev__AsyncResult__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Label none => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Label selected => Sb_Open__c Pricebook2 OrderItem Contact Account"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Label unselected+name => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Label unselected => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Label unselected limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Label unselected+name limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "MasterLabel none => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "MasterLabel selected => Sb_Open__c Pricebook2 OrderItem Contact Account"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "MasterLabel unselected+name => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "MasterLabel unselected => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "MasterLabel unselected limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "MasterLabel unselected+name limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "PluralLabel none => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "PluralLabel selected => Sb_Open__c Pricebook2 OrderItem Contact Account"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "PluralLabel unselected+name => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "PluralLabel unselected => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "PluralLabel unselected limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "PluralLabel unselected+name limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "KeyPrefix none => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "KeyPrefix selected => Sb_Open__c OrderItem Pricebook2 Contact Account"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "KeyPrefix unselected+name => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "KeyPrefix unselected => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "KeyPrefix unselected limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "KeyPrefix unselected+name limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DurableId none => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DurableId selected => Pricebook2 OrderItem Contact Account Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DurableId unselected+name => Pricebook2 OrderItem Contact Account Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DurableId unselected => Pricebook2 OrderItem Contact Account Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DurableId unselected limit 2 => Pricebook2 OrderItem"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DurableId unselected+name limit 2 => Pricebook2 OrderItem"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "IsCustomSetting none => Account Contact OrderItem Pricebook2 Sb_Hier__c Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "IsCustomSetting selected => Sb_Hier__c Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "IsCustomSetting unselected+name => Account Contact OrderItem Pricebook2 Sb_Hier__c Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "IsCustomSetting unselected => Account Contact OrderItem Pricebook2 Sb_Hier__c Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "IsCustomSetting unselected limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "IsCustomSetting unselected+name limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DeploymentStatus none => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DeploymentStatus selected => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DeploymentStatus unselected+name => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DeploymentStatus unselected => Account Contact OrderItem Pricebook2 Sb_Open__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DeploymentStatus unselected limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DeploymentStatus unselected+name limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "InternalSharingModel none => Account Contact Lead OrderItem Pricebook2 Sb_Open__c Sb_Private__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "InternalSharingModel selected => Lead Account Contact OrderItem Sb_Open__c Pricebook2 Sb_Private__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "InternalSharingModel unselected+name => Account Contact Lead OrderItem Pricebook2 Sb_Open__c Sb_Private__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "InternalSharingModel unselected => Account Contact Lead OrderItem Pricebook2 Sb_Open__c Sb_Private__c"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "InternalSharingModel unselected limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "InternalSharingModel unselected+name limit 2 => Account Contact"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "Label by name desc => Account Contact Order Product Price Book Sb Open"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "DurableId by name desc => Account Contact OrderItem Pricebook2 01I.."
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "Id by DurableId desc ! System.SObjectException: SObject row was retrieved via SOQL without querying the requested field: EntityDefinition.DurableId"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "like => Sb_Open__c Sb_Open__ChangeEvent Sb_OpenRead__c Sb_OpenRead__ChangeEvent Sb_OpenRead__Share"
+    }
+  ],
+  "exception": null
+}

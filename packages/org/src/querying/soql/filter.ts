@@ -1,4 +1,4 @@
-// WHERE and HAVING: whether a value meets a comparison, and whether a record meets the whole condition (cases soql/003, 018, 023, 215, 533-539, 542, 545).
+// WHERE and HAVING: whether a value meets a comparison, and whether a record meets the whole condition (cases soql/003, 018, 023, 215, 533-539, 562, 565).
 
 import { NotImplementedError, dateFunctionOf, findRelationship, relationshipType, type FieldDescribe, type QueryCondition, type QueryOp, type SObjectDescribe, type Value } from '@napex/apex-model';
 import type { Asking } from '../querier.ts';
@@ -7,6 +7,7 @@ import { compare, idBound, idOrderKey } from '../ordering/order.ts';
 import { lastNDays, periodLiteral } from './date-literals.ts';
 import { idMatch, isIdCompare, isIdField } from './ids.ts';
 import { labelOf } from './label.ts';
+import { like } from './like.ts';
 import { askedEntries, isPicklistFilter, meets, type AskedEntries, type PicklistFilter } from './multi-picklist.ts';
 import { describeOf, fieldAt, isIdPath, objectAt, valueAt } from './paths.ts';
 import { isHiddenAsName, isPolymorphic, pointsToUsers } from './polymorphic.ts';
@@ -100,16 +101,6 @@ function lacksParent(at: Asking, d: SObjectDescribe, r: StoredRecord, path: read
   if (path.length === 2) return !parent;
   if (!parent || lacksParent(at, parent.describe, parent, path.slice(1), allRows)) throw new NotImplementedError('NOT LIKE a null pattern through several relationships, one of them without a parent', at.loc);
   return false;
-}
-
-const LONE_BACKSLASH = /(?<!\\)\\(?![\\%_])/g;
-const UNFINISHED = /(?<!\\)(?:\\\\)*\\$/;
-
-function like(text: string, pattern: string): boolean {
-  const escaped = pattern.replace(LONE_BACKSLASH, '\\\\');
-  if (UNFINISHED.test(escaped)) throw new NotImplementedError('a LIKE pattern that ends with an escape');
-  const re = escaped.replace(/\\([\s\S])|([%_])|[.*+?^${}()|[\]]/g, (char, literal: string, wild: string) => (wild ? (wild === '%' ? '.*' : '.') : (literal ?? char).replace(/[\\.*+?^${}()|[\]]/, '\\$&')));
-  return new RegExp(`^${re}$`, 'is').test(text);
 }
 
 interface OwnerPath {

@@ -1,4 +1,4 @@
-// Interpreter: soql-syntax — the message the org gives in a QueryException when a WHERE condition is not SOQL (cases soql/190, 191, 524, 531, 540).
+// Interpreter: soql-syntax — the message the org gives in a QueryException when a WHERE condition is not SOQL (cases soql/190, 191, 524, 531, 560).
 
 const WORDS = new Set([
   'AND', 'OR', 'NOT', 'LIKE', 'IN', 'INCLUDES', 'EXCLUDES', 'WHERE', 'ORDER', 'BY', 'GROUP', 'HAVING', 'LIMIT', 'OFFSET', 'FOR', 'WITH', 'ASC', 'DESC', 'NULLS', 'FIRST', 'LAST', 'SECURITY_ENFORCED', 'USER_MODE', 'SYSTEM_MODE', 'TRUE', 'FALSE', 'NULL', 'UPDATE', 'VIEW', 'REFERENCE', 'ALL', 'ROWS', 'FROM', 'SELECT',

@@ -1,4 +1,4 @@
-// Checker: the conditions of a WHERE or HAVING — which fields a query filters, the operators each type takes, and the values and bound variables it accepts (cases compile/300, 326, 327).
+// Checker: the conditions of a WHERE or HAVING — which fields a query filters, the operators each type takes, and the values and bound variables it accepts (cases compile/300, 327, 328).
 
 import type * as A from '@napex/apex-parser';
 import { dateFunctionOf, type FieldDescribe, type QueryOp } from '@napex/apex-model';

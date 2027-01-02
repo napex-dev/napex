@@ -53,7 +53,7 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
     if (!dynamic) throw new NotImplementedError('inline SOQL with WITH SECURITY_ENFORCED', loc);
     throw new ApexException('System.QueryException', 'WITH SECURITY_ENFORCED is no longer supported, use WITH USER_MODE instead.');
   }
-  if (q.accessMode === 'system' && dynamic && !owner) {
+  if (q.accessMode === 'system' && dynamic && !owner && q.from.toLowerCase() !== 'entitydefinition') {
     throw new ApexException('System.SecurityException', 'Cannot use SYSTEM_MODE access level in anonymous execution of Apex.');
   }
   const count = (v: A.SoqlValue | undefined): number | undefined => {
@@ -107,6 +107,7 @@ function buildQuery(rt: Run, q: A.SoqlQuery, binds: Binds, loc: A.Loc): Query {
     ...(q.accessMode === 'system' ? { mode: 'system' as const } : {}),
     ...(q.accessMode === 'user' ? { userMode: true as const } : {}),
     ...(q.securityEnforced ? { securityEnforced: true as const } : {}),
+    ...(q.forUpdate ? { forUpdate: true as const } : {}),
     orderBy: q.orderBy,
     limit: count(q.limit),
     offset: count(q.offset),

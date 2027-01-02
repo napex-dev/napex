@@ -1,0 +1,158 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('lead', 'Account', 'contact') => 3 Account Contact Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'account', 'Lead') => 3 Lead Task Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('contact', 'Lead', 'ACCOUNT') => 3 Account Lead Contact"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('task', 'btcdev__AsyncResult__c', 'Sb_Open__c', 'sb_hier__c', 'Account') => 5 Account Sb_Open__c btcdev__AsyncResult__c Sb_Hier__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId IN ('lead', 'Account', 'contact') => 3 Account Contact Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId IN ('Task', 'account', 'Lead') => 3 Lead Task Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId IN ('contact', 'Lead', 'ACCOUNT') => 3 Account Lead Contact"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId IN ('task', 'btcdev__AsyncResult__c', 'Sb_Open__c', 'sb_hier__c', 'Account') => 5 Account Sb_Open__c btcdev__AsyncResult__c Sb_Hier__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Task' OR QualifiedApiName = 'account' OR QualifiedApiName = 'Lead' => 3 Lead Task Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId = 'lead' OR DurableId = 'Account' OR DurableId = 'Contact' => 3 Account Contact Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Case', 'Lead', 'Campaign', 'Account') AND KeyPrefix IN ('701', '00Q', '001', '500') => 4 Account Campaign Case Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "KeyPrefix IN ('701', '00Q', '001', '500') AND QualifiedApiName IN ('Case', 'Lead', 'Campaign', 'Account') => 4 Account Campaign Case Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Sb_Open__c', 'Account') AND DeploymentStatus != 'Deployed' => 4 Account Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Sb_Open__c', 'Account') AND IsCustomSetting = false => 4 Account Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Sb_Open__c', 'Account') AND Label != 'x' => 4 Account Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Sb_Open__c', 'Account') => 4 Account Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('lead', 'contact', 'Account') LIMIT 2 => 2 Account Contact"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Sb_OpenRead__c', 'Sb_Open__ChangeEvent', 'Order', 'OrderItem', 'Organization') => 6 Order OrderItem Organization Sb_OpenRead__c Sb_Open__ChangeEvent Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('sb_open__c', 'SB_OPENREAD__C', 'Sbx', 'account', 'Account', 'Nothing') => 3 Account Sb_OpenRead__c Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('lead', 'Task', 'Account') AND DurableId IN ('task', 'Lead', 'account') => 1 Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId IN ('task', 'Lead', 'account') AND QualifiedApiName IN ('lead', 'Task', 'Account') => 2 Account Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('lead', 'Task', 'Account') AND DeveloperName IN ('Task', 'Account', 'Lead') => 3 Account Task Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Sb_Open__c', 'Account') AND NamespacePrefix != 'x' => 4 Account Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Sb_Open__c', 'Account') AND MasterLabel != 'x' => 4 Account Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Sb_Open__c', 'Account') AND PluralLabel != 'x' => 4 Account Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Sb_Open__c', 'Account') AND DeveloperName != 'x' => 4 Account Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Sb_Open__c', 'Account') AND KeyPrefix != 'x' => 4 Account Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Sb_Open__c', 'Account') AND DurableId != 'x' => 4 Account Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "list Account Lead Contact Task"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "set Account Lead Contact Task"
+    }
+  ],
+  "exception": null
+}

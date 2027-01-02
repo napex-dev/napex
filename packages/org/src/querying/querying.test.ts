@@ -151,3 +151,31 @@ describe('a search', () => {
     expect(search(`FIND 'xy' IN ALL FIELDS RETURNING Account(Name)`)).toEqual([undefined]);
   });
 });
+
+describe('a query of EntityDefinition', () => {
+  const entity = describeOf('EntityDefinition', '4ie', 'DurableId', 'QualifiedApiName', 'Label', 'IsCustomizable');
+  const open = { ...describeOf('Open__c', 'a05'), label: 'Open', labelPlural: 'Open', sharingModel: 'ReadWrite', externalSharingModel: 'ReadWrite' };
+  const names = (where: string, ...held: SObjectDescribe[]) => orgWith([entity, open, ...held]).column(`SELECT QualifiedApiName FROM EntityDefinition${where}`, 'qualifiedapiname');
+
+  it('finds an object by a name in any case', () => {
+    expect(names(" WHERE QualifiedApiName = 'OPEN__C'")).toEqual(['Open__c']);
+  });
+
+  it.each([
+    ['no WHERE', '', 'with no WHERE'],
+    ['a field no recording explains', " WHERE IsCustomizable = 'true'", 'for the field iscustomizable'],
+    ['several objects a pattern finds, in no order', " WHERE QualifiedApiName LIKE 'Open%'", 'with no ORDER BY'],
+    ['an ORDER BY of no recording', " WHERE QualifiedApiName LIKE 'Open%' ORDER BY IsCustomizable", 'ordered by iscustomizable'],
+  ])('stops at %s', (_, where, gap) => {
+    expect(() => names(where)).toThrow(gap);
+  });
+
+  it('stops at the Share object of an object file with no sharing model', () => {
+    const silent = { ...describeOf('Silent__c', 'a06'), label: 'Silent' };
+    expect(() => names(" WHERE QualifiedApiName = 'Silent__Share'", silent)).toThrow('whose object file states no sharingModel');
+  });
+
+  it('stops at a custom object of a project with a namespace', () => {
+    expect(() => names(" WHERE QualifiedApiName = 'Mine__c'", { ...describeOf('Mine__c', 'a07'), ownNamespace: 'acme' })).toThrow('a namespace of its own');
+  });
+});

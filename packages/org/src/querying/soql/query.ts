@@ -4,7 +4,7 @@ import { countQuery, filterableType, type OrgRun } from '../../records/index.ts'
 import { inMode } from '../../access/index.ts';
 import { asking, type Answer, type Asking, type Querier } from '../querier.ts';
 import { semiJoined } from './semi-join.ts';
-import { refuseViewAggregate, sourceRows } from '../views/computed-views.ts';
+import { refuseViewAggregate, settlesItsRows, sourceRows } from '../views/computed-views.ts';
 import { filtered } from './filter.ts';
 import { aggregateColumns, grouped, isAggregate } from './group.ts';
 import { inaccessibleFields } from './inaccessible-fields.ts';
@@ -47,14 +47,15 @@ function answer(at: Asking, written: Query, read: Read): Answer {
   const d = describeOf(at, written.from);
   const unprefixed = unqualified(d, written);
   admit(at, d, unprefixed);
-  const q = semiJoined(unprefixed, read, at.loc);
+  const q = semiJoined(at, unprefixed, read);
   const aggregate = isAggregate(q);
   if (aggregate) refuseViewAggregate(at, d, q);
   const columns = aggregate ? aggregateColumns(at, d, q) : undefined;
   const found = at.access.readable(d, sourceRows(at, d, q));
-  const matched = q.where ? filtered(at, d, found, q.where, q.allRows) : found;
+  const settled = settlesItsRows(d);
+  const matched = q.where && !settled ? filtered(at, d, found, q.where, q.allRows) : found;
   if (columns) return grouped(at, d, matched, q, columns);
-  const rows = arranged(at, d, matched, q);
+  const rows = settled ? matched : arranged(at, d, matched, q);
   const rowsOnly = isCustomMetadata(d) && !selectsLongText(d, q);
   if (!q.select.some((s) => s.kind === 'count')) return { ...shaped(at, d, rows, q), rowsOnly };
   return { type: d.name, rows: [], count: rows.length, queryRows: 1, rowsOnly };

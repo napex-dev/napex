@@ -1,0 +1,98 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Sb_Private__ChangeEvent | Private | Private | null | false | Change Event: Sb Private | Change Event: Sb Private | Change Event: Sb Private | Sb_Private__ChangeEvent | null | 01I..[.ChangeEvent]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Sb_Private__ChangeEvent starts with the parent id true, by id 1 Sb_Private__ChangeEvent, by name 1 Sb_Private__ChangeEvent"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Sb_Private__Share | Private | Private | null | false | Share: Sb Private | Share: Sb Private | Share: Sb Private | Sb_Private__Share | null | 01I..[.Share]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Sb_Private__Share starts with the parent id true, by id 1 Sb_Private__Share, by name 1 Sb_Private__Share"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Sb_Child__ChangeEvent | ControlledByParent | ControlledByParent | null | false | Change Event: Sb Child | Change Event: Sb Child | Change Event: Sb Child | Sb_Child__ChangeEvent | null | 01I..[.ChangeEvent]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Sb_Child__ChangeEvent starts with the parent id true, by id 1 Sb_Child__ChangeEvent, by name 1 Sb_Child__ChangeEvent"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Sb_Hist__History | ReadWrite | Private | null | false | History: Sb Hist | History: Sb Hist | History: Sb Hist | Sb_Hist__History | null | 01I..[.History]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Sb_Hist__History starts with the parent id true, by id 1 Sb_Hist__History, by name 1 Sb_Hist__History"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Sb_Hist__Share | ReadWrite | Private | null | false | Share: Sb Hist | Share: Sb Hist | Share: Sb Hist | Sb_Hist__Share | null | 01I..[.Share]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Sb_Hist__Share starts with the parent id true, by id 1 Sb_Hist__Share, by name 1 Sb_Hist__Share"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Sb_Hist__ChangeEvent | ReadWrite | Private | null | false | Change Event: Sb Hist | Change Event: Sb Hist | Change Event: Sb Hist | Sb_Hist__ChangeEvent | null | 01I..[.ChangeEvent]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Sb_Hist__ChangeEvent starts with the parent id true, by id 1 Sb_Hist__ChangeEvent, by name 1 Sb_Hist__ChangeEvent"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Sb_Hier__ChangeEvent | ReadWrite | ReadWrite | null | false | Change Event: Sb Hier | Change Event: Sb Hier | Change Event: Sb Hier | Sb_Hier__ChangeEvent | null | 01I..[.ChangeEvent]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Sb_Hier__ChangeEvent starts with the parent id true, by id 1 Sb_Hier__ChangeEvent, by name 1 Sb_Hier__ChangeEvent"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Sb_OpenRead__Share | ReadWrite | Read | null | false | Share: Sb OpenRead | Share: Sb OpenRead | Share: Sb OpenRead | Sb_OpenRead__Share | null | 01I..[.Share]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Sb_OpenRead__Share starts with the parent id true, by id 1 Sb_OpenRead__Share, by name 1 Sb_OpenRead__Share"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "Sb_Open__ChangeEvent | ReadWrite | ReadWrite | null | false | Change Event: Sb Open | Change Event: Sb Open | Change Event: Sb Open | Sb_Open__ChangeEvent | null | 01I..[.ChangeEvent]"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "Sb_Open__ChangeEvent starts with the parent id true, by id 1 Sb_Open__ChangeEvent, by name 1 Sb_Open__ChangeEvent"
+    }
+  ],
+  "exception": null
+}

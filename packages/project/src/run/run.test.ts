@@ -40,6 +40,11 @@ describe('assembleRun', () => {
     ]);
   });
 
+  it('stops on Map.putAll(List) of aggregate rows whose Id is a number', () => {
+    const script = `new Map<String, SObject>().putAll([SELECT COUNT(Name) Id FROM Account]);`;
+    expect(assembleRun(project, { seed }).forScript(script, () => {}).runAnonymous(script).notImplemented).toContain('Map<String, X>.putAll(List) with a row whose Id is of type Integer');
+  });
+
   it('loads what a script reaches, and gives each call a runtime of its own', () => {
     const run = assembleRun(project, { seed });
     const script = `insert new Account(Name = Greeter.greet()); System.debug([SELECT COUNT() FROM Account]);`;

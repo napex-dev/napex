@@ -6,6 +6,7 @@ import { countDml, locatorOfResult, locatorQuery } from '@napex/org/records';
 import { orgRun } from '../apex-host/index.ts';
 import { OPS, RESULT, allOrNone, dml, dmlOptions } from './dml-call.ts';
 import { type SaveOptions, type Verb, recordNamedById } from '@napex/org/saving';
+import { spellOutIds } from '@napex/apex-values';
 
 type Impl = (ctx: NativeContext, args: Value[]) => Value;
 const AL = 'System.AccessLevel';
@@ -21,6 +22,7 @@ function recordOfId(ctx: NativeContext, id: Value | undefined): Value {
 
 function recordsOfIds(ctx: NativeContext, ids: Value | undefined): Value {
   if (ids === null || ids === undefined) throw new ApexException('System.NullPointerException', 'SObject passed into Delete was null.');
+  spellOutIds(ids);
   const items = (ids as { v: { native?: { items?: Value[] } } }).v.native?.items ?? [];
   const list = ctx.construct({ name: 'List', args: [{ name: 'SObject', args: [] }] }, []);
   items.forEach((id, i) => {

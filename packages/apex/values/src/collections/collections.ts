@@ -9,8 +9,7 @@ import {
   formatType,
   sobjectOf,
   string,
-  NO_ID,
-  fullId,
+  spelledOut,
   idFromText,
   toId,
   idsBesideTexts,
@@ -142,10 +141,7 @@ export const mapEntriesOf = (v: Value): [Value, Value][] | undefined =>
 
 const OBJECT: ApexType = { name: 'Object', args: [] };
 
-const spelledOut = (v: Value): Value => (v?.t === 'String' && v.v.startsWith(NO_ID) ? v : fullId(v));
-
 export function spellOutIds(v: Value): void {
-  if (typeArg(v, 0).name !== 'Id') return;
   if (isA(v, 'List')) {
     const { items } = listState(v);
     for (const [i, item] of items.entries()) items[i] = spelledOut(item);
@@ -394,6 +390,8 @@ const listMethods: Methods = {
     returns: 'Boolean',
     impl: (ctx, self, [other]) => {
       if (!isA(other!, 'List')) return boolean(false);
+      spellOutIds(self);
+      spellOutIds(other);
       const a = listState(self).items;
       const b = listState(other!).items;
       return boolean(a.length === b.length && a.every((x, i) => sameValue(ctx, x, b[i]!)));
@@ -402,7 +400,7 @@ const listMethods: Methods = {
   hashCode: {
     params: [],
     returns: 'Integer',
-    impl: (ctx, self) => integer(listState(self).items.reduce<number>((h, x) => (Math.imul(31, h) + ctx.hashCode(x)) | 0, 1)),
+    impl: (ctx, self) => (spellOutIds(self), integer(listState(self).items.reduce<number>((h, x) => (Math.imul(31, h) + ctx.hashCode(x)) | 0, 1))),
   },
   toString: { params: [], returns: 'String', impl: (ctx: NativeContext, self: Value) => (spellOutIds(self), string(listText(ctx, listState(self).items))) },
 };

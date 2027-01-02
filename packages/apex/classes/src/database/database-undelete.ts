@@ -6,12 +6,14 @@ import { NotImplementedError, defineNativeClasses, nullPointer, sobjectOf, strin
 import { undelete, type RowResult } from '@napex/org/saving';
 import { accessFlag, withAccessLevels } from './access-level.ts';
 import { allOrNone, argumentForm } from './dml-call.ts';
+import { spellOutIds } from '@napex/apex-values';
 
 export function undeleteTargets(ctx: NativeContext, v: Value | undefined): (string | ApexObject)[] {
   if (v === null || v === undefined) throw nullPointer();
   if (v.t === 'String') return [v.v];
   if (v.t !== 'Ref') throw new NotImplementedError(`undelete of a ${v.t}`, ctx.loc);
   if (sobjectOf(v.v)) return [v.v];
+  spellOutIds(v);
   const items = ctx.items(v);
   if (!items) throw new NotImplementedError(`undelete of a ${v.v.type.name}`, ctx.loc);
   return items.map((item) => {

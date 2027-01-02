@@ -14,7 +14,9 @@ Simplifying any of these rules breaks a conformance case. Using a JavaScript or 
 
 ## In the code
 
-- `packages/apex/model/src/values.ts`, `shortIdValue`: An Id from JSON.deserialize is the 18-character Id in every way but one: as text it prints 15, until it becomes a String or an SObject field, or the List or Set that holds it is printed or serialized (cases json/158, 160, 162). `000000000000000` stays short in a List (case json/158).
+- `packages/apex/model/src/ids.ts`, `shortIdValue`: An Id from JSON.deserialize is the 18-character Id in every way but one: as text it prints 15 (cases json/158, 160, 162, 163).
+- `packages/apex/model/src/ids.ts`, `spelledOut`: Such an Id is written anew from its 15 characters when it becomes a String, a Map key or an SObject field. Text that has no form of an Id, `000000000000000` among it, stays as it is, and reading it from a List or Set as an Id throws (case json/165).
+- `packages/apex/values/src/collections/collections.ts`, `spellOutIds`: A List or Set spells out the Ids it holds when it is printed, serialized, compared with `==`, bound after IN, or given to delete, undelete, merge or emptyRecycleBin. Copying, searching, joining and sorting leave them, and so do `equals` and `hashCode` of a Set, though not of a List (cases json/163-165).
 - `packages/apex/interpreter/src/operators/decimal-divide.ts`, `divideDecimals`: `a / b` as the org computes it: exact quotients keep the scale the operands imply, the rest 33 significant digits.
 - `packages/apex/interpreter/src/operators/decimal-divide.ts`, `divideDecimals`: a negative scale prints as 0E+2 (case numbers/101)
 - `packages/apex/interpreter/src/calls/places.ts`, `Place.parent`: A parent record reached through a relationship field (`c.Account`). A field read through it while it is null is null, not an error (cases sobjects/019, 028).

@@ -8,6 +8,7 @@ import { classOf, enumName, hasPlainName, isException } from '../program/classes
 import { stubString } from '../calls/stubs.ts';
 import { nativeMethod, callNative, invoke } from '../calls/frames.ts';
 import { findByArity, findEqualsObject } from '../program/dispatch.ts';
+import { spellOutIds } from '@napex/apex-values';
 
 export function joined(rt: Run, text: string): Value {
   rt.allocate(text.length);
@@ -23,6 +24,8 @@ export function equals(rt: Run, a: Value, b: Value): boolean {
   if (a === null || b === null) return a === b;
   if (a.t !== 'Ref') return b.t === 'Ref' && a.t === 'String' && enumConstant(b.v) ? false : looseEquals(a, b);
   if (b.t === 'String' && enumConstant(a.v)) return false;
+  spellOutIds(a);
+  spellOutIds(b);
   return (sameSecond(a, b) === undefined ? equalsMethod(rt, a, b) : undefined) ?? looseEquals(a, b);
 }
 

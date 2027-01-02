@@ -1,0 +1,358 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "set before 15"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "set json 22 after 18"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "set pretty 24 after 18"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "set in map json 28 after 18"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "list in map json 28 after 18"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "set generator 22 after 18"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "objects print 20 after 18"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "objects json 22 after 18"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "object set print 20"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "zero list print !System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "zero list json !System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "zero set print !System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "zero set json !System.StringException: Invalid id: 000000000000000"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "zero read list json 19"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "zero map json 26"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "zero list made 1"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "zero list read 15"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "zero set made 1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "zero set read 15"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "zero read set 15 {000000000000000} json 19"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "holder print 26 json 26 after 15"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "bind = 1 after 15"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "bind != 0"
+    },
+    {
+      "line": 54,
+      "level": "DEBUG",
+      "message": "bind reference 1"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "bind parent 1"
+    },
+    {
+      "line": 56,
+      "level": "DEBUG",
+      "message": "bind expression 1"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "bind IN list 1 after 18"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "bind IN set 1 after 18"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "bind NOT IN 0"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "bind IN values 1"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "dynamic bind 1"
+    },
+    {
+      "line": 64,
+      "level": "DEBUG",
+      "message": "dynamic text 1"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "dynamic IN list 1 after 18"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "with binds IN set 1 after 18"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "bind NOT IN list 0 after 18"
+    },
+    {
+      "line": 71,
+      "level": "DEBUG",
+      "message": "with binds 1"
+    },
+    {
+      "line": 72,
+      "level": "DEBUG",
+      "message": "bind to a text field 0"
+    },
+    {
+      "line": 75,
+      "level": "DEBUG",
+      "message": "bind to text that holds 18 1"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "queried Id 18 == true"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "constructor 18 == true"
+    },
+    {
+      "line": 81,
+      "level": "DEBUG",
+      "message": "updated Sb_Made2 record 18 variable 15"
+    },
+    {
+      "line": 84,
+      "level": "DEBUG",
+      "message": "put 18 18"
+    },
+    {
+      "line": 86,
+      "level": "DEBUG",
+      "message": "save result true 18 == true"
+    },
+    {
+      "line": 88,
+      "level": "DEBUG",
+      "message": "reference constructor 18"
+    },
+    {
+      "line": 90,
+      "level": "DEBUG",
+      "message": "reference saved true"
+    },
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "reference assigned 18"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "reference put 18 print 58 json 89"
+    },
+    {
+      "line": 98,
+      "level": "DEBUG",
+      "message": "upserted Sb_Made4 18"
+    },
+    {
+      "line": 101,
+      "level": "DEBUG",
+      "message": "delete by Id true 18 left 0"
+    },
+    {
+      "line": 102,
+      "level": "DEBUG",
+      "message": "undelete by Id true"
+    },
+    {
+      "line": 104,
+      "level": "DEBUG",
+      "message": "delete by list true after 18"
+    },
+    {
+      "line": 106,
+      "level": "DEBUG",
+      "message": "undelete by list true after 18"
+    },
+    {
+      "line": 110,
+      "level": "DEBUG",
+      "message": "sorted 15 18"
+    },
+    {
+      "line": 112,
+      "level": "DEBUG",
+      "message": "lists == true after 18"
+    },
+    {
+      "line": 114,
+      "level": "DEBUG",
+      "message": "newSObject 18"
+    },
+    {
+      "line": 117,
+      "level": "DEBUG",
+      "message": "map of records true true remove true"
+    },
+    {
+      "line": 119,
+      "level": "DEBUG",
+      "message": "map literal 1 get 2 2"
+    },
+    {
+      "line": 121,
+      "level": "DEBUG",
+      "message": "set literal 1 first 15 remove true"
+    },
+    {
+      "line": 123,
+      "level": "DEBUG",
+      "message": "set of list 1 first 15 containsAll true"
+    },
+    {
+      "line": 125,
+      "level": "DEBUG",
+      "message": "String keys true 1 set true"
+    },
+    {
+      "line": 127,
+      "level": "DEBUG",
+      "message": "Object keys true set true"
+    },
+    {
+      "line": 128,
+      "level": "DEBUG",
+      "message": "equal lists true sets true"
+    },
+    {
+      "line": 133,
+      "level": "DEBUG",
+      "message": "== whole true true text18 true true text15 true true"
+    },
+    {
+      "line": 134,
+      "level": "DEBUG",
+      "message": "!= whole false Object true true con false"
+    },
+    {
+      "line": 135,
+      "level": "DEBUG",
+      "message": "equals text15 true text18 String.equals true"
+    },
+    {
+      "line": 137,
+      "level": "DEBUG",
+      "message": "assertEquals passes"
+    },
+    {
+      "line": 139,
+      "level": "DEBUG",
+      "message": "cast to String 18 after 15"
+    },
+    {
+      "line": 140,
+      "level": "DEBUG",
+      "message": "String argument 18 contains true true"
+    },
+    {
+      "line": 141,
+      "level": "DEBUG",
+      "message": "join 15 format 15"
+    },
+    {
+      "line": 144,
+      "level": "DEBUG",
+      "message": "+= 16"
+    }
+  ],
+  "exception": null
+}

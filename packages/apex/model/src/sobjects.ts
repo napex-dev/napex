@@ -1,12 +1,12 @@
 // SObject values: the shape the runtime and the native classes both read and write, through these helpers only (docs/explanation/design/language.md).
 import type { NativeContext } from './contract.ts';
 import { ApexException, NotImplementedError, decimalOfDouble, holdsNaN, type SourceLoc } from './errors.ts';
-import { NO_ID, idFromText, idSuffix, isIdText } from './ids.ts';
+import { asFieldId, spelledOut, NO_ID, idFromText, idSuffix, isIdText } from './ids.ts';
 import type { LaterChildren } from './later-children.ts';
 import { javaHashOrder } from './java-hash.ts';
 import { qualify, unprefixed } from './namespaces.ts';
 import type { ChildRelationship, FieldDescribe, SObjectDescribe } from './sobject-schema.ts';
-import { Decimal, boolean, decimal, long, ref, fullId, idValue, string, typeNameOf, type ApexObject, type Value } from './values.ts';
+import { Decimal, boolean, decimal, long, ref, idValue, string, typeNameOf, type ApexObject, type Value } from './values.ts';
 
 export interface Slot {
   name: string;
@@ -244,7 +244,7 @@ export function setField(s: SObjectState, f: FieldDescribe, value: Value): void 
     e.uncatchable = true;
     throw e;
   }
-  s.fields.set(lowerName(f.name), { name: f.name, value: fullId(value) });
+  s.fields.set(lowerName(f.name), { name: f.name, value: asFieldId(value) });
 }
 
 export function isStored(s: SObjectState): boolean {
@@ -300,7 +300,9 @@ function illegalAssignment(value: Exclude<Value, null>, want: string): Error {
 export function checkedId(d: SObjectDescribe, value: Value): Value {
   if (value === null) return null;
   if (value.t !== 'String') throw illegalAssignment(value, 'Id');
-  const id = idFromText(value.v);
+  const made = value.short ? spelledOut(value) : undefined;
+  if (made?.t === 'String' && !made.id) throw new ApexException('System.TypeException', `Invalid id value for this SObject type: ${made.v}`);
+  const id = made?.t === 'String' ? made.v : idFromText(value.v);
   if (d.keyPrefix && id.slice(0, 3) !== d.keyPrefix) throw new ApexException('System.TypeException', `Invalid id value for this SObject type: ${id}`);
   return id === value.v ? value : string(id);
 }

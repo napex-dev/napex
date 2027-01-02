@@ -1,6 +1,6 @@
 // JSON.deserialize into an Id: the text it takes, and how a refusal words it (cases json/158, 160, 161).
 
-import { NO_ID, idSuffix, idValue, isIdText, shortIdValue, type Value } from '@napex/apex-model';
+import { NO_ID, idSuffix, isIdText, shortIdValue, type Value } from '@napex/apex-model';
 import { jsonError, type Node } from '@napex/apex-values';
 import { leadPlace, placeAfter } from './json-places.ts';
 
@@ -23,6 +23,5 @@ export function readId(n: Exclude<Node, { k: 'null' }>): Value {
 }
 
 export function readIdKey(text: string, lead: NonNullable<Node['lead']>): Value {
-  const id = heldId(text, () => leadPlace(lead));
-  return idValue(id.startsWith(NO_ID) ? NO_ID : id);
+  return shortIdValue(heldId(text, () => leadPlace(lead)));
 }

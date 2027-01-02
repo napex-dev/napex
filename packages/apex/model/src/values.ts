@@ -112,9 +112,6 @@ export const decimal = (v: Decimal): Value => ({ t: 'Decimal', v });
 export const double = (v: number): Value => ({ t: 'Double', v });
 export const string = (v: string): Value => ({ t: 'String', v });
 export const idValue = (v: string): Value => ({ t: 'String', v, id: true });
-export const shortIdValue = (v: string): Value => ({ t: 'String', v, id: true, short: true });
-export const fullId = (v: Value): Value => (v?.t === 'String' && v.short ? idValue(v.v) : v);
-export const asString = (v: Value): Value => (v?.t === 'String' && v.id ? string(v.v) : v);
 export const isId = (v: Value): boolean => v?.t === 'String' && v.id === true;
 export const asId = (v: Value, read: (text: string) => string = (text) => text): Value => (v?.t === 'String' && !v.id ? idValue(read(v.v)) : v);
 

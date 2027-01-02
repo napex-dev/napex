@@ -1,0 +1,203 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 11,
+      "level": "DEBUG",
+      "message": "list == right true 18"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "list == both true 18 18"
+    },
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "list == of another size false 18"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "list == null false 15"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "list == itself true 18"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "list != false 18 18"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "list equals true 18 18"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "set == true 18 18"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "set equals true 15 15"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "list assertEquals 18 18"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "set assertEquals 18 18"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "list hashCode true 18"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "set hashCode true 15"
+    },
+    {
+      "line": 24,
+      "level": "DEBUG",
+      "message": "list addAll list 15 target 15"
+    },
+    {
+      "line": 25,
+      "level": "DEBUG",
+      "message": "list addAll set 15 target 15"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "set addAll list 15 target 15"
+    },
+    {
+      "line": 27,
+      "level": "DEBUG",
+      "message": "set addAll set 15 target 15"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "list of list 15 target 15"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "list of set 15 target 15"
+    },
+    {
+      "line": 30,
+      "level": "DEBUG",
+      "message": "set of list 15 target 15"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "set of set 15 target 15"
+    },
+    {
+      "line": 32,
+      "level": "DEBUG",
+      "message": "set clone 15 target 15"
+    },
+    {
+      "line": 33,
+      "level": "DEBUG",
+      "message": "containsAll list true 15"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "containsAll set true 15"
+    },
+    {
+      "line": 35,
+      "level": "DEBUG",
+      "message": "retainAll false 15"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "removeAll list true 15"
+    },
+    {
+      "line": 37,
+      "level": "DEBUG",
+      "message": "indexOf 0 15"
+    },
+    {
+      "line": 38,
+      "level": "DEBUG",
+      "message": "join 15 15"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "join set 15 15"
+    },
+    {
+      "line": 40,
+      "level": "DEBUG",
+      "message": "format 15 15"
+    },
+    {
+      "line": 41,
+      "level": "DEBUG",
+      "message": "sort 15"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "print of a map of lists 24 18"
+    },
+    {
+      "line": 43,
+      "level": "DEBUG",
+      "message": "print of a list of lists 22 18"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "print of a class 33 18"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "json of a class 30 18"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "added to a List<String> 18"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "iterator 15"
+    },
+    {
+      "line": 48,
+      "level": "DEBUG",
+      "message": "remove 15"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "print of 12 205 first 18 tenth 18 last 18"
+    }
+  ],
+  "exception": null
+}

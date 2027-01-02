@@ -28,7 +28,7 @@ import { printOrder, sortKeys } from './collection-order.ts';
 import { sortReferences } from './sort-references.ts';
 import { HashStore, sameValue } from './collections-store.ts';
 import { nullsOf } from './collections-list-size.ts';
-import { putRecordsById } from './collections-by-id.ts';
+import { putRecordsById, putRecordsByIdText } from './collections-by-id.ts';
 import { deepCloneItems, deepCloneValues } from './collections-deep-clone.ts';
 
 export interface ListState {
@@ -545,8 +545,11 @@ const mapMethods: Methods = {
       params: ['List<V>'],
       returns: 'void',
       impl: (ctx, self, [src]) => {
-        if (typeArg(self, 0).name !== 'Id') throw new NotImplementedError(`Map<${typeArg(self, 0).name}, X>.putAll(List)`, ctx.loc);
-        if (putRecordsById(ctx, writableMap(self).store, elements(src!))) mapState(self).nullKeyHidden = true;
+        const key = typeArg(self, 0).name;
+        if (key !== 'Id' && key !== 'String') throw new NotImplementedError(`Map<${key}, X>.putAll(List)`, ctx.loc);
+        const store = writableMap(self).store;
+        if (key === 'String') putRecordsByIdText(ctx, store, elements(src!));
+        else if (putRecordsById(ctx, store, elements(src!))) mapState(self).nullKeyHidden = true;
       },
     },
   ],

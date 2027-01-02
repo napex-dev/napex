@@ -3,8 +3,8 @@
 // | Behaviour                                                                             | Phase                  | Org setting | Case      | Documentation             |
 // | ------------------------------------------------------------------------------------- | ---------------------- | ----------- | --------- | ------------------------- |
 // | IsAllDay is true unless a new Holiday says otherwise, and an all-day one has no minutes | before customValidation | none      | dates/130 | object_reference: Holiday |
-// | Minutes that are missing, out of range or end before they start are refused           | before customValidation | none       | dates/130, 131 | object_reference: Holiday |
-// | ActivityDate and RecurrenceStartDate are the first day of the pattern from the start  | before customValidation | none       | dates/130, 131 | object_reference: Holiday |
+// | Minutes that are missing, out of range or end before they start are refused           | before customValidation | none       | dates/130, dates/131 | object_reference: Holiday |
+// | ActivityDate and RecurrenceStartDate are the first day of the pattern from the start  | before customValidation | none       | dates/130, dates/131 | object_reference: Holiday |
 // | A recurrence with no day before its end is refused                                    | before customValidation | none       | dates/130 | object_reference: Holiday |
 // | A Holiday that stops recurring loses its recurrence                                   | before customValidation | none       | dates/131 | none                      |
 // | A delete of a Holiday that business hours use is refused                              | after systemValidation | none        | dates/127 | none                      |

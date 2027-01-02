@@ -91,7 +91,7 @@ function enqueueDueBatch(host: JobHost, job: Value, triggerId: string, size: num
 
 function enqueueScheduled(host: JobHost, job: Value, id: Value, name: string, neverRuns: boolean, row: JobRow): void {
   const { type } = (job as { v: { type: { name: string } } }).v;
-  if (type.name.includes('.')) return;
+  if (type.name.includes('.')) return enqueue(host, { kind: 'scheduled', name: 'job', run: () => {} });
   const held = serialized(host, job);
   if (held.refused !== undefined) {
     if (!host.runningTest) return;

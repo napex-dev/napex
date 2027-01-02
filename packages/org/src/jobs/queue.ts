@@ -1,7 +1,7 @@
 // The queue of a transaction's async jobs, and when they run: the one place that decides it for every kind of run.
 
 import { ApexException, NotImplementedError, NotSerializableError, type AsyncKind, type RunKind, type Value } from '@napex/apex-model';
-import type { OrgRun, Refusal } from '../records/index.ts';
+import { commitWork, type OrgRun, type Refusal } from '../records/index.ts';
 import type { Job, JobHost } from './job-host.ts';
 
 const LABEL: Record<AsyncKind, string> = { future: 'future', queueable: 'Queueable', batch: 'Batchable', scheduled: 'Schedulable' };
@@ -26,6 +26,7 @@ export function runQueued(host: JobHost): void {
   for (let job = nextJob(host.run); job; job = nextJob(host.run)) {
     if (job.link > LONGEST_RECORDED_CHAIN) throw new NotImplementedError(`more than ${LONGEST_RECORDED_CHAIN} jobs that each queue the next in a test`, job.loc);
     const { running: outer, link } = state;
+    commitWork(host.run);
     state.running = job.kind;
     state.link = job.link;
     try {

@@ -37,6 +37,11 @@ describe('runtime', () => {
     expect(r.notImplemented).toMatch(/^not implemented: System\.foo\(Integer\)/);
   });
 
+  it('stops on Map.putAll(List) for a key type that is not recorded', () => {
+    const r = runtime().runAnonymous(`new Map<Object, SObject>().putAll(new List<SObject>());`);
+    expect(r.notImplemented).toMatch(/^not implemented: Map<Object, X>\.putAll\(List\)/);
+  });
+
   it('reports syntax errors as compile problems', () => {
     const r = runtime().runAnonymous(`Integer x = ;`);
     expect(r.compiled).toBe(false);

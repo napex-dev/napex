@@ -2,6 +2,7 @@
 import { boundMap, queryText, resultValue } from './database-results.ts';
 import { ApexException, NotImplementedError, defineNativeClasses, string, type NativeContext, type Value } from '@napex/apex-model';
 import { accessFlag, checkAccessLevel, withAccessLevels } from './access-level.ts';
+import { isLimited } from './query-engine.ts';
 import { countDml, locatorOfResult, locatorQuery } from '@napex/org/records';
 import { orgRun } from '../apex-host/index.ts';
 import { OPS, RESULT, allOrNone, dml, dmlOptions } from './dml-call.ts';
@@ -108,9 +109,9 @@ export const databaseAccessClasses = defineNativeClasses({
       statics: withAccessLevels({
         ...Object.fromEntries(OPS.map((op) => [op, overloads(op)])),
         getQueryLocator: [
-          { params: ['String'], returns: 'Database.QueryLocator', impl: (ctx, [q]) => locator(ctx, locatorQuery(orgRun(ctx), () => ctx.query(queryText(q, 1)), queryText(q, 1), ctx.loc), queryText(q, 1)) },
+          { params: ['String'], returns: 'Database.QueryLocator', impl: (ctx, [q]) => locator(ctx, locatorQuery(orgRun(ctx), () => ctx.query(queryText(q, 1)), isLimited, ctx.loc), queryText(q, 1)) },
           { params: ['List<SObject>'], returns: 'Database.QueryLocator', impl: (ctx, [rows]) => locator(ctx, locatorOfResult(orgRun(ctx), rows, ctx.loc)) },
-          { params: ['String', AL], returns: 'Database.QueryLocator', impl: (ctx, [q, level]) => { checkAccessLevel(ctx, level, 2); return locator(ctx, locatorQuery(orgRun(ctx), () => ctx.query(queryText(q, 1)), queryText(q, 1), ctx.loc), queryText(q, 1)); } },
+          { params: ['String', AL], returns: 'Database.QueryLocator', impl: (ctx, [q, level]) => { checkAccessLevel(ctx, level, 2); return locator(ctx, locatorQuery(orgRun(ctx), () => ctx.query(queryText(q, 1)), isLimited, ctx.loc), queryText(q, 1)); } },
         ],
         getQueryLocatorWithBinds: [
           {
@@ -120,7 +121,7 @@ export const databaseAccessClasses = defineNativeClasses({
               checkAccessLevel(ctx, level, 3);
               const text = queryText(q, 1);
               const map = boundMap(ctx, text, binds, (name) => `Variable does not exist: ${name}`);
-              return locator(ctx, locatorQuery(orgRun(ctx), () => ctx.query(text, map), text, ctx.loc), text);
+              return locator(ctx, locatorQuery(orgRun(ctx), () => ctx.query(text, map), isLimited, ctx.loc), text);
             },
           },
         ],

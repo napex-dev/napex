@@ -1,0 +1,118 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account ORDER BY max(name)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Ordered field cannot be aggregated in a query that is not grouped: MAX(Name)"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account ORDER BY MAX(Parent.Name)"
+    },
+    {
+      "line": 15,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Ordered field cannot be aggregated in a query that is not grouped: MAX(Name)"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Contact ORDER BY max(account.name)"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Ordered field cannot be aggregated in a query that is not grouped: MAX(Name)"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account ORDER BY count_distinct(Industry)"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Ordered field cannot be aggregated in a query that is not grouped: COUNT_DISTINCT(Industry)"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "SELECT Id FROM Account ORDER BY count(id) DESC"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Ordered field cannot be aggregated in a query that is not grouped: COUNT(Id)"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Id) n FROM Account GROUP BY industry, Industry"
+    },
+    {
+      "line": 44,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: duplicate grouping expression: Industry"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Id) n FROM Account GROUP BY Industry, industry"
+    },
+    {
+      "line": 52,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: duplicate grouping expression: industry"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Id) n FROM Contact GROUP BY Account.Name, account.name"
+    },
+    {
+      "line": 60,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: duplicate grouping expression: account.name"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Id) n FROM Contact GROUP BY account.name, ACCOUNT.NAME"
+    },
+    {
+      "line": 68,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: duplicate grouping expression: ACCOUNT.NAME"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "SELECT COUNT(Id) n FROM Account GROUP BY ROLLUP(Industry, Industry)"
+    },
+    {
+      "line": 76,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: duplicate grouping expression: Industry"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "SELECT Name, COUNT(Id) n FROM Account GROUP BY Industry, Industry"
+    },
+    {
+      "line": 87,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Field must be grouped or aggregated: Name"
+    }
+  ],
+  "exception": null
+}

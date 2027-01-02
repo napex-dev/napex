@@ -110,6 +110,15 @@ describe('a query', () => {
     });
   });
 
+  it.each([
+    ['no row is there', [], [string('a\\\\\\')]],
+    ['another pattern of the list matches', ['apple'], [string('%'), string('a\\\\\\')]],
+  ])('stops at a LIKE pattern that ends with an escape, also when %s', (_, held, value) => {
+    const org = orgOf(...held);
+    const all = parseSoql('SELECT Name FROM Thing__c', 'test').query as unknown as Query;
+    expect(() => query(org.run, org.querier, { ...all, where: { kind: 'compare', path: ['Name'], op: 'like', value, elementType: 'String' } })).toThrow('a LIKE pattern that ends with an escape');
+  });
+
   it('matches a 15-character Id and refuses a literal that is no Id', () => {
     const org = orgOf('x');
     expect(org.column(`SELECT Name FROM Thing__c WHERE Id = '${id(1).slice(0, 15)}'`)).toEqual(['x']);
@@ -165,6 +174,8 @@ describe('a query of EntityDefinition', () => {
     ['no WHERE', '', 'with no WHERE'],
     ['a field no recording explains', " WHERE IsCustomizable = 'true'", 'for the field iscustomizable'],
     ['several objects a pattern finds, in no order', " WHERE QualifiedApiName LIKE 'Open%'", 'with no ORDER BY'],
+    ['an escape on a field no recording shows', " WHERE Label LIKE 'O\\_pen'", 'with an escape in LIKE'],
+    ['an escape under NOT', " WHERE (NOT QualifiedApiName LIKE 'O\\_pen')", 'with an escape in LIKE'],
     ['an ORDER BY of no recording', " WHERE QualifiedApiName LIKE 'Open%' ORDER BY IsCustomizable", 'ordered by iscustomizable'],
   ])('stops at %s', (_, where, gap) => {
     expect(() => names(where)).toThrow(gap);

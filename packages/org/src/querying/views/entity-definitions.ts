@@ -24,6 +24,10 @@ const isEquality = (c: Compare): boolean => c.op === '=' || c.op === 'in';
 
 const isNegated = (c: QueryCondition): boolean => c.kind === 'compare' && (c.op === '!=' || c.op === 'not in');
 
+const hasEscape = (c: Compare): boolean => c.op === 'like' && valuesOf(c).some((v) => v?.t === 'String' && v.v.includes('\\'));
+
+const hasUnrecordedEscape = (v: Value): boolean => v?.t === 'String' && /\\(?!_)/.test(v.v);
+
 const comparesOf = (c: QueryCondition): Compare[] => (c.kind === 'compare' ? [c] : c.kind === 'not' ? comparesOf(c.item) : c.items.flatMap(comparesOf));
 
 function joinedAlternatives(at: Asking, c: QueryCondition): QueryCondition {
@@ -36,9 +40,11 @@ function joinedAlternatives(at: Asking, c: QueryCondition): QueryCondition {
 
 function conditionsOf(at: Asking, where: QueryCondition | undefined): QueryCondition[] {
   return conjunction(where).map((c) => {
-    for (const { fn, toLabel, path, value, op } of comparesOf(c)) {
+    for (const compared of comparesOf(c)) {
+      const { fn, toLabel, path, value, op } = compared;
       if (fn || toLabel || path.length > 1) throw entityGap(at, `filtered by ${path.join('.')} other than as a plain field`);
       if (!Array.isArray(value) && (value?.t === 'LastNDays' || value?.t === 'Period')) throw entityGap(at, 'filtered by a date');
+      if (hasEscape(compared) && (c.kind === 'not' || fieldOf(compared) !== 'qualifiedapiname' || valuesOf(compared).some(hasUnrecordedEscape))) throw entityGap(at, 'with an escape in LIKE');
       if (op === 'includes' || op === 'excludes') throw entityGap(at, `filtered with ${op.toUpperCase()}`);
     }
     if (c.kind === 'not' && !(c.item.kind === 'compare' && c.item.op === 'like')) throw entityGap(at, 'with a NOT of anything but LIKE');
@@ -70,8 +76,7 @@ function passes(at: Asking, fact: Value, c: Compare): boolean {
   const bound = c.value as Value;
   if (bound?.t !== 'String') throw entityGap(at, `with ${c.op.toUpperCase()} and no text`);
   if (c.op === 'like') {
-    if (bound.v.includes('\\')) throw entityGap(at, 'with an escape in LIKE');
-    return !NEVER_EQUAL.has(fieldOf(c)) && fact?.t === 'String' && like(fact.v, bound.v);
+    return !hasEscape(c) && !NEVER_EQUAL.has(fieldOf(c)) && fact?.t === 'String' && like(fact.v, bound.v);
   }
   if (fieldOf(c) !== 'qualifiedapiname') throw entityGap(at, `with ${c.op} on ${c.path[0]}`);
   const n = byCharacterCode((fact as { v: string }).v, bound.v);

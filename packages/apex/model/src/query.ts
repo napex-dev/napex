@@ -37,6 +37,12 @@ export type QueryCondition =
 
 export type QueryOp = '=' | '!=' | '<' | '>' | '<=' | '>=' | 'like' | 'in' | 'not in' | 'includes' | 'excludes';
 
+export const ORDERINGS: ReadonlySet<QueryOp> = new Set<QueryOp>(['<', '>', '<=', '>=']);
+
+export const NOT_FOR_IDS = 'invalid operator on id field';
+
+export const LIKE_FOR_TEXT = 'like operator only valid on string field';
+
 export function conjunction(c: QueryCondition | undefined): QueryCondition[] {
   if (!c) return [];
   return c.kind === 'and' ? c.items.flatMap(conjunction) : [c];

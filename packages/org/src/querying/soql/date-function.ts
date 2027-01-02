@@ -1,10 +1,9 @@
 // SOQL date functions in a query: which fields each takes, what it may be compared with, and its value (cases soql/130-132, 245, 574-580, tests/Tst_DateFunction*).
 
-import { ApexException, MS_PER_DAY, NotImplementedError, civil, dateCallPath, dateCallRefusal, dateFunctionOf, dateGroupingRefusal, dateValue, dayNumber, integer, temporalOf, type DateCall, type FieldDescribe, type QueryCondition, type Value } from '@napex/apex-model';
+import { ApexException, LIKE_FOR_TEXT, MS_PER_DAY, NotImplementedError, ORDERINGS, civil, dateCallPath, dateCallRefusal, dateFunctionOf, dateGroupingRefusal, dateValue, dayNumber, integer, queryUnexpected, temporalOf, type DateCall, type FieldDescribe, type QueryCondition, type Value } from '@napex/apex-model';
 import { offsetAt } from '@napex/apex-values';
 import { fiscalYearStartsInJanuary, runningTimeZone } from '../../records/index.ts';
 import type { Asking } from '../querier.ts';
-import { uncatchable } from './errors.ts';
 
 const MS_PER_HOUR = 3_600_000;
 const DAYS_PER_WEEK = 7;
@@ -28,15 +27,13 @@ export function checkDateCall(at: Asking, call: DateCall, f: FieldDescribe | und
 
 export function checkDateGrouping(at: Asking, call: DateCall, f: FieldDescribe | undefined): void {
   const refusal = dateGroupingRefusal(call, knownField(at, call, f));
-  if (refusal) throw uncatchable(refusal);
+  if (refusal) throw queryUnexpected(refusal, 'uncaught');
 }
 
 export function checkSortedOrHeldCall(at: Asking, call: DateCall, f: FieldDescribe | undefined): void {
   const field = knownField(at, call, f);
   if (dateCallRefusal(call, field)) throw new NotImplementedError(`ORDER BY or HAVING with ${call.fn.toUpperCase()} of ${field.name}, a ${field.type} field`, at.loc);
 }
-
-const ORDERINGS = new Set(['<', '>', '<=', '>=']);
 
 export function checkDateConditions(at: Asking, c: QueryCondition, clause: 'where' | 'having'): void {
   if (c.kind === 'not') return checkDateConditions(at, c.item, clause);
@@ -46,7 +43,7 @@ export function checkDateConditions(at: Asking, c: QueryCondition, clause: 'wher
 }
 
 function checkCompared(at: Asking, c: Comparison, call: DateCall, clause: 'where' | 'having'): void {
-  if (c.op === 'like') throw refused('like operator only valid on string field');
+  if (c.op === 'like') throw refused(LIKE_FOR_TEXT);
   if (c.semiJoin) throw new NotImplementedError(`${shown(call)} compared with a subquery`, at.loc);
   const wanted = call.fn === 'day_only' ? 'Date' : 'Integer';
   const misfit = () => refused(`value of filter criterion for expression ${shown(call)} must be of type ${wanted.toLowerCase()} and should not be enclosed in quotes`);

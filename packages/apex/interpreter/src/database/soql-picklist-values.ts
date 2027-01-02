@@ -5,6 +5,8 @@ import { ApexException, NotImplementedError, boolean, runtimeTypeName, type Valu
 
 const NOT_TEXT = boolean(true);
 
+export const boundCollection = (v: Value | undefined): Extract<Value, { t: 'Ref' }> | undefined => (v?.t === 'Ref' && /^(List|Set)$/.test(v.v.type.name) ? v : undefined);
+
 const refusal = (message: string) => new ApexException('System.QueryException', message);
 
 export function picklistValues(v: A.SoqlValue, dynamic: boolean, valueOf: (v: A.SoqlValue) => Value, loc: A.Loc): Value[] {
@@ -15,8 +17,7 @@ export function picklistValues(v: A.SoqlValue, dynamic: boolean, valueOf: (v: A.
     if (item.kind === 'period' || item.kind === 'lastNDays') return NOT_TEXT;
     const value = valueOf(item);
     if (item.kind !== 'bind' || value === null || value.t === 'String') return value;
-    const collection = value.t === 'Ref' && /^(List|Set)$/.test(value.v.type.name);
-    if (!dynamic || !(collection || value.t === 'Integer')) throw new NotImplementedError(`INCLUDES or EXCLUDES with a bound ${runtimeTypeName(value)}`, loc);
+    if (!dynamic || !(boundCollection(value) || value.t === 'Integer')) throw new NotImplementedError(`INCLUDES or EXCLUDES with a bound ${runtimeTypeName(value)}`, loc);
     throw refusal(`Invalid bind expression type of ${runtimeTypeName(value).replace(/\bObject\b/g, 'ANY')} for column of type String`);
   });
 }

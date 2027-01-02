@@ -1,6 +1,6 @@
 // INCLUDES and EXCLUDES: which fields they filter, what the written values ask for, and whether a multi-select picklist meets them (cases soql/560-566, workflow/020).
 
-import { ApexException, NotImplementedError, type FieldDescribe, type QueryCondition, type SObjectDescribe, type SourceLoc, type Value } from '@napex/apex-model';
+import { ApexException, NOT_FOR_IDS, NotImplementedError, type FieldDescribe, type QueryCondition, type SObjectDescribe, type SourceLoc, type Value } from '@napex/apex-model';
 import { entriesOf, entryKnowledge } from '../../records/index.ts';
 import type { Asking } from '../querier.ts';
 
@@ -11,7 +11,7 @@ export const isPicklistFilter = (c: QueryCondition): c is PicklistFilter => c.ki
 
 function operatorRefusal({ type }: FieldDescribe): string | undefined {
   if (type === 'multipicklist') return undefined;
-  if (type === 'id' || type === 'reference') return 'invalid operator on id field';
+  if (type === 'id' || type === 'reference') return NOT_FOR_IDS;
   return type === 'boolean' ? 'boolean fields can only use the = or != operator' : 'includes or excludes operator only valid on multipicklist field';
 }
 

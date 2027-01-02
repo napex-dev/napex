@@ -1,4 +1,4 @@
-// Checker: what a query or search gives — the targets it is assigned to and the loop variables that iterate over it (case compile/300).
+// Checker: what a query or search gives — the targets it is assigned to and the loop variables that iterate over it (cases compile/300, 331, 332).
 
 import type * as A from '@napex/apex-parser';
 import { NUMERIC_RANK, UNKNOWN, bareName, isNamed, isScalar, named, sobjectType, type Named, type StaticType } from '../types/static-type.ts';
@@ -54,8 +54,7 @@ function besideRows(rows: Named, other: StaticType, rowsFirst: boolean): StaticT
   const item = itemOf(other, 'List');
   if (item) return !holds(item, record) ? 'refused' : rowsFirst && !isNamed(item, 'Object') ? rows : other;
   const iterated = itemOf(other, 'Iterable');
-  if (iterated) return !rowsFirst || isNamed(iterated, 'SObject') || isNamed(iterated, 'Object') ? UNKNOWN : isNamed(iterated, record.name) ? other : 'refused';
-  return other.user || isScalar(other) || /^(set|map)$/i.test(bareName(other)) ? 'refused' : UNKNOWN;
+  return iterated && ['SObject', 'Object', record.name].some((name) => isNamed(iterated, name)) ? other : 'refused';
 }
 
 export function storeRows(ck: Checker, value: A.Expr, to: StaticType) {
@@ -132,8 +131,13 @@ function takesRecords(variable: Named): boolean {
   return item.kind !== 'named' || !!item.sobject || isNamed(item, 'SObject') || isNamed(item, 'AggregateResult');
 }
 
+function isCoalescedIterable(ck: Checker, e: A.Expr): boolean {
+  const joined = e.kind === 'Binary' && e.op === '??' ? coalescedRows(ck, e) : undefined;
+  return !!joined && joined !== 'refused' && isNamed(joined, 'Iterable');
+}
+
 function holdsItsType(ck: Checker, e: A.Expr): boolean {
-  if (e.kind === 'Cast' || e.kind === 'Conditional' || declaredByUser(ck, e) || isDatabaseCall(ck, e, 'querywithbinds')) return true;
+  if (e.kind === 'Cast' || e.kind === 'Conditional' || declaredByUser(ck, e) || isDatabaseCall(ck, e, 'querywithbinds') || isCoalescedIterable(ck, e)) return true;
   const decision = e.kind === 'Call' && e.name.toLowerCase() === 'getrecords' && e.target ? ck.types.get(e.target) : undefined;
   return !!decision && isNamed(decision, 'SObjectAccessDecision');
 }

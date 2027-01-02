@@ -1,10 +1,9 @@
-// Grouping: an aggregate query's columns and what the org refuses of them, its groups, and the AggregateResult rows (cases soql/049-061, 125, 195).
-import { ApexException, NotImplementedError, dateFunctionOf, findRelationship, idValue, integer, isCustomMetadata, refusesAggregates, newSObject, setField, sobjectOf, type AggregateFn, type Query, type QueryCondition, type SObjectDescribe, type Value } from '@napex/apex-model';
+// Grouping: an aggregate query's columns and what the org refuses of them, its groups, and the AggregateResult rows (cases soql/049-061, 125, 195, 584, 589).
+import { ApexException, NotImplementedError, dateFunctionOf, findRelationship, idValue, integer, isCustomMetadata, queryUnexpected, refusesAggregates, newSObject, setField, sobjectOf, type AggregateFn, type Query, type QueryCondition, type SObjectDescribe, type Value } from '@napex/apex-model';
 import { filterableType, type StoredRecord } from '../../records/index.ts';
 import type { Answer, Asking } from '../querier.ts';
 import { page, sortedBy } from '../ordering/order.ts';
 import { aggregate, groupMatches, differOnlyInCase, groupKeyOf, groupRecords, groupingSets, shownSpelling } from './aggregate-functions.ts';
-import { uncatchable } from './errors.ts';
 import { groupHolds } from './filter.ts';
 import { columnFieldAt, fieldAt, isIdPath, orderKeyAt, valueAt } from './paths.ts';
 import { noRelationship } from './relationships.ts';
@@ -32,13 +31,12 @@ interface Group {
 
 export function aggregateColumns(at: Asking, d: SObjectDescribe, q: Query): Column[] {
   const groupBy = q.groupBy ?? [];
-  if (q.select.some((s) => s.kind === 'count')) throw uncatchable('COUNT() cannot be used with GROUP BY - use COUNT(Id) instead');
+  if (q.select.some((s) => s.kind === 'count')) throw queryUnexpected('COUNT() cannot be used with GROUP BY - use COUNT(Id) instead', 'caught');
   for (const g of groupBy) {
     const rollup = fieldAt(at, d, g);
-    if (rollup?.rollup && !rollup.rollup.groupable) throw uncatchable(`field '${rollup.name}' can not be grouped in a query call`);
+    if (rollup?.rollup && !rollup.rollup.groupable) throw queryUnexpected(`field '${rollup.name}' can not be grouped in a query call`, 'uncaught');
   }
   const isGrouped = (path: readonly string[]) => groupBy.some((g) => samePath(g, path));
-  for (const [i, g] of groupBy.entries()) if (dateFunctionOf(g) && groupBy.slice(0, i).some((before) => samePath(before, g))) throw uncatchable(`duplicate grouping expression: ${g[0]}`);
   const isWorkable = (path: readonly string[]): boolean => {
     if (isGrouped(path)) return true;
     const call = dateFunctionOf(path);
@@ -46,9 +44,9 @@ export function aggregateColumns(at: Asking, d: SObjectDescribe, q: Query): Colu
     if (q.grouping || call.converted) throw new NotImplementedError(`${path[0]} where its field is grouped${q.grouping ? ` by ${q.grouping.toUpperCase()}` : ''}`, at.loc);
     return true;
   };
-  const mustBeGrouped = (path: readonly string[], what: string) => (dateFunctionOf(path) ? uncatchable(`${what} must be grouped: ${path[0]}`) : refused(path, `${what} must be grouped or aggregated: ${named(path)}`));
+  const mustBeGrouped = (path: readonly string[], what: string) => (dateFunctionOf(path) ? queryUnexpected(`${what} must be grouped: ${path[0]}`, 'caught') : refused(path, `${what} must be grouped or aggregated: ${named(path)}`));
   const named = (path: readonly string[]) => (path.length > 1 ? columnFieldAt(at, d, path)!.name : path[0]!);
-  const refused = (path: readonly string[], message: string) => (path.length > 1 ? new ApexException('System.QueryException', message) : uncatchable(message));
+  const refused = (path: readonly string[], message: string) => (path.length > 1 ? new ApexException('System.QueryException', message) : queryUnexpected(message, 'caught'));
 
   const columns: Column[] = [];
   const aliases = new Map<string, string>();
@@ -87,6 +85,8 @@ export function aggregateColumns(at: Asking, d: SObjectDescribe, q: Query): Colu
     columns.push({ name: s.alias ?? `expr${expr++}`, path: s.path, fn: s.fn });
   }
 
+  const repeated = groupBy.find((g, i) => groupBy.slice(0, i).some((before) => samePath(before, g)));
+  if (repeated) throw queryUnexpected(`duplicate grouping expression: ${repeated.join('.')}`, 'uncaught');
   for (const o of q.orderBy) {
     if (!o.fn && !isWorkable(o.path)) throw mustBeGrouped(o.path, 'Ordered field');
     if (o.fn) checkAggregate(at, d, o.fn, o.path);

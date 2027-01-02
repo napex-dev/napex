@@ -1,0 +1,118 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 2,
+      "level": "DEBUG",
+      "message": "loop SELECT COUNT() FROM Account ORDER BY COUNT(Id)"
+    },
+    {
+      "line": 7,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: COUNT() and ORDER BY may not be used together"
+    },
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "query SELECT COUNT() FROM Account ORDER BY COUNT(Id)"
+    },
+    {
+      "line": 12,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: COUNT() and ORDER BY may not be used together"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "countQuery SELECT COUNT() FROM Account ORDER BY COUNT(Id)"
+    },
+    {
+      "line": 20,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: COUNT() and ORDER BY may not be used together"
+    },
+    {
+      "line": 26,
+      "level": "DEBUG",
+      "message": "loop SELECT Id FROM Account ORDER BY COUNT()"
+    },
+    {
+      "line": 31,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: unexpected token: 'COUNT()'"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "query SELECT Id FROM Account ORDER BY COUNT()"
+    },
+    {
+      "line": 39,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: unexpected token: 'COUNT()'"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "countQuery SELECT Id FROM Account ORDER BY COUNT()"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: unexpected token: 'COUNT()'"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "loop SELECT COUNT() FROM Account ORDER BY Name"
+    },
+    {
+      "line": 55,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: COUNT() and ORDER BY may not be used together"
+    },
+    {
+      "line": 58,
+      "level": "DEBUG",
+      "message": "query SELECT COUNT() FROM Account ORDER BY Name"
+    },
+    {
+      "line": 60,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: COUNT() and ORDER BY may not be used together"
+    },
+    {
+      "line": 66,
+      "level": "DEBUG",
+      "message": "countQuery SELECT COUNT() FROM Account ORDER BY Name"
+    },
+    {
+      "line": 68,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: COUNT() and ORDER BY may not be used together"
+    },
+    {
+      "line": 74,
+      "level": "DEBUG",
+      "message": "loop SELECT Id FROM Account ORDER BY MAX(Name)"
+    },
+    {
+      "line": 79,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: Ordered field cannot be aggregated in a query that is not grouped: MAX(Name)"
+    },
+    {
+      "line": 82,
+      "level": "DEBUG",
+      "message": "query SELECT Id FROM Account ORDER BY MAX(Name)"
+    },
+    {
+      "line": 84,
+      "level": "EXCEPTION",
+      "message": "System.UnexpectedException: Ordered field cannot be aggregated in a query that is not grouped: MAX(Name)"
+    }
+  ],
+  "exception": null
+}

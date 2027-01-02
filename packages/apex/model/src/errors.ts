@@ -45,6 +45,10 @@ export function uncatchableException(type: string, message: string): ApexExcepti
   return err;
 }
 
+export function queryUnexpected(message: string, inQueryLoop: 'caught' | 'uncaught'): ApexException {
+  return Object.assign(uncatchableException('System.UnexpectedException', message), { caughtInQueryLoop: inQueryLoop === 'caught' });
+}
+
 export function notADecimal(double: 'NaN' | 'Infinity' = 'NaN', uncatchable = false): ApexException {
   const err = new ApexException('System.MathException', `Cannot represent Double '${double}' as a Decimal`);
   err.uncatchable = uncatchable;

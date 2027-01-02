@@ -49,6 +49,12 @@ export function paths(c: QueryCondition | undefined): string[][] {
   return c.items.flatMap(paths);
 }
 
+export function valueWithoutParent(at: Asking, d: SObjectDescribe, path: readonly string[]): Value {
+  if (dateFunctionOf(path)) return null;
+  const lookup = findRelationship(objectAt(at, d, path.slice(0, -1)), path.at(-2)!);
+  return lookup && isPolymorphic(lookup) ? polymorphicValue(at, undefined, path.at(-1)!) : null;
+}
+
 export function valueAt(at: Asking, d: SObjectDescribe, r: StoredRecord | undefined, path: readonly string[], allRows: boolean | undefined, use?: 'filtering on' | 'grouping by'): Value {
   if (!r) return null;
   const date = dateFunctionOf(path);

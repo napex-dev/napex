@@ -1,7 +1,7 @@
 // Checker: the conditions of a WHERE or HAVING — which fields a query filters, the operators each type takes, and the values and bound variables it accepts (cases compile/300, 327, 328).
 
 import type * as A from '@napex/apex-parser';
-import { dateFunctionOf, type FieldDescribe, type QueryOp } from '@napex/apex-model';
+import { LIKE_FOR_TEXT, NOT_FOR_IDS, ORDERINGS, dateFunctionOf, type FieldDescribe, type QueryOp } from '@napex/apex-model';
 import { isNamed, type Named, type StaticType } from '../types/static-type.ts';
 import type { Checker } from '../checker.ts';
 import { declaredByUser } from '../types/narrowing.ts';
@@ -62,8 +62,6 @@ const LITERAL_TYPES: Partial<Record<ColumnClass, string>> = { decimal: 'double',
 
 const RECORD_ID = /^([a-z0-9]{15}|[a-z0-9]{18})$/i;
 
-const ORDERING = new Set(['<', '>', '<=', '>=']);
-
 const WRITTEN = new Set<A.Expr['kind']>(['Literal', 'Cast', 'Binary', 'Unary', 'Dot']);
 
 export function boundType(ck: Checker, expr: A.Expr): Named | undefined {
@@ -78,15 +76,15 @@ export const isPicklistOperator = (op: QueryOp): boolean => op === 'includes' ||
 
 function operatorProblem(op: A.SoqlCondition & { kind: 'compare' }, column: ColumnClass): string | undefined {
   if (op.op === 'like') {
-    if (column === 'id') return 'invalid operator on id field';
-    return column === 'string' || column === 'multipicklist' ? undefined : 'like operator only valid on string field';
+    if (column === 'id') return NOT_FOR_IDS;
+    return column === 'string' || column === 'multipicklist' ? undefined : LIKE_FOR_TEXT;
   }
   if (isPicklistOperator(op.op)) {
-    if (column === 'id') return 'invalid operator on id field';
+    if (column === 'id') return NOT_FOR_IDS;
     if (column === 'boolean') return 'boolean fields can only use the = or != operator';
     return column === 'multipicklist' ? undefined : 'includes or excludes operator only valid on multipicklist field';
   }
-  if (!ORDERING.has(op.op)) return undefined;
+  if (!ORDERINGS.has(op.op)) return undefined;
   if (column === 'boolean') return 'boolean fields can only use the = or != operator';
   return op.value.kind === 'literal' && op.value.literal.type === 'Null' ? 'invalid operator' : undefined;
 }

@@ -126,11 +126,11 @@ function moveToLocator(run: OrgRun, result: Value, queryRowsBefore: number, loc:
 
 const holdsEntities = (result: Value): boolean => result?.t === 'Ref' && result.v.type.args[0]?.name === ENTITY_DEFINITION;
 
-export function locatorQuery(run: OrgRun, query: () => Value, text: string, loc: SourceLoc): Value {
+export function locatorQuery(run: OrgRun, query: () => Value, isLimited: (rows: Value) => boolean, loc: SourceLoc): Value {
   const before = current(run).queryRows;
   const result = query();
   if (holdsEntities(result)) {
-    if (/\blimit\b/i.test(text)) throw new NotImplementedError('a query locator of EntityDefinition with LIMIT', loc);
+    if (isLimited(result)) throw new NotImplementedError('a query locator of EntityDefinition with LIMIT', loc);
     throw new ApexException('System.QueryException', ENTITY_QUERY_MORE);
   }
   moveToLocator(run, result, before, loc);

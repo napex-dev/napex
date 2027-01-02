@@ -7,6 +7,8 @@ import { query, queryBatches, type Batches, type LoopedQuery } from '@napex/org/
 
 const queried = new WeakMap<ApexObject, LoopedQuery>();
 
+export const isLimited = (rows: Value): boolean => rows?.t === 'Ref' && queried.get(rows.v)?.query.limit !== undefined;
+
 function runQuery(ctx: NativeContext, q: Query): Value {
   const [run, querier] = [orgRun(ctx), querierOf(ctx)];
   const answer = query(run, querier, q);

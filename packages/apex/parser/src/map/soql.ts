@@ -86,6 +86,7 @@ function mapQuery(mp: Mapper, q: QueryContext | SubQueryContext, col: (ctx: Pars
     else if (agg) out.orderBy.push({ path: mapSoqlPath(mp, o.soqlFunction().fieldName()), col: col(o.soqlFunction()), desc: !!o.DESC(), nullsLast: !!o.LAST(), fn: agg });
     else if (dateFunctionPath(mp, o.soqlFunction())) out.orderBy.push({ path: dateFunctionPath(mp, o.soqlFunction())!.path, col: col(o.soqlFunction()), desc: !!o.DESC(), nullsLast: !!o.LAST() });
     else if (isToLabel(o.soqlFunction())) out.invalidAggregate = 'toLabel';
+    else if (/^count\(\)$/i.test(o.soqlFunction().getText())) out.refused ??= `unexpected token: '${o.soqlFunction().getText()}'`;
     else gap('ORDER BY a function');
   }
   const bound = (c: { IntegerLiteral(): TerminalNode | null; boundExpression(): BoundExpressionContext | null }): A.SoqlValue =>

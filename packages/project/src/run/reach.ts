@@ -9,6 +9,14 @@ function identifiers(source: string): Set<string> {
   return new Set(codeOnly(source).match(/[A-Za-z_][A-Za-z0-9_]*/g)?.map((s) => s.toLowerCase()) ?? []);
 }
 
+const TEST_FOR = /@istest\s*\([^)]*\btestfor\s*=\s*'([^']*)'/gi;
+
+function classesInTestFor(source: string): string[] {
+  if (!/\btestfor\b/i.test(source)) return [];
+  const targets = [...withoutComments(source).matchAll(TEST_FOR)].flatMap(([, list]) => list!.split(','));
+  return targets.flatMap((target) => /^\s*apexclass:(.*)$/i.exec(target)?.[1]?.toLowerCase().match(/\w+/g) ?? []);
+}
+
 const byBareName = new WeakMap<OpenedProject, Map<string, SourceClass[]>>();
 
 function classesNamed(project: OpenedProject, word: string): SourceClass[] {
@@ -98,7 +106,7 @@ const unitIdentifiers = new WeakMap<SourceUnit, Set<string>>();
 
 function identifiersOf(unit: SourceUnit): Set<string> {
   let ids = unitIdentifiers.get(unit);
-  if (!ids) unitIdentifiers.set(unit, (ids = identifiers(unit.source)));
+  if (!ids) unitIdentifiers.set(unit, (ids = new Set([...identifiers(unit.source), ...classesInTestFor(unit.source)])));
   return ids;
 }
 

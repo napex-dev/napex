@@ -6,7 +6,7 @@ import { Checker, type MissingField, type MissingName, type NativeUse } from '@n
 import { slashed } from '@napex/schema';
 import { openProject, userClasses, withoutComments, type OpenedProject, type ProjectFlags, type SourceUnit } from '../open/index.ts';
 import { missingReferences } from './references.ts';
-import { projectClasses } from '../run/index.ts';
+import { projectClasses, projectNames } from '../run/index.ts';
 import { retrievedName, type MissingItem, type MissingKind, type Problem } from './retrievable.ts';
 import { rollupReferences } from './rollup-references.ts';
 import { fieldItems } from './field-items.ts';
@@ -36,7 +36,7 @@ export function checkSource(project: OpenedProject): CheckedSource {
   const natives = new NativeRegistry();
   for (const p of projectClasses(project)) natives.use(p);
   const classes = userClasses(project, (q) => natives.qualifiedName(q));
-  const checked = new Checker(classes, natives, { orgTypes: project.schema }).checkLoaded();
+  const checked = new Checker(classes, natives, { orgTypes: project.schema, names: projectNames(project) }).checkLoaded();
   const unparsed = [...new Set(project.classes.values()), ...project.triggers].filter((u) => u.parseError);
   const all: Problem[] = unparsed.flatMap((u) => u.parseError!.errors.map(({ line, col, message }) => ({ message, loc: { file: u.file, line, col } })));
   all.push(...checked.problems);

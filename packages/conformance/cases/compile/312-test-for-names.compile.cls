@@ -12,9 +12,6 @@ public enum Sb_TF_Enum { A }
 trigger Sb_TF_Trg on Account (before insert) {}
 // next class
 // helper
-public class Sb_TF_Broken { Integer i = 'a'; }
-// next class
-// helper
 trigger Sb_TF_BrokenTrg on Account (before insert) { Integer i = 'a'; }
 // next class
 @IsTest(testFor='ApexClass:Sb_TF_Thing') private class Sb_TF_1 {}
@@ -30,8 +27,6 @@ trigger Sb_TF_BrokenTrg on Account (before insert) { Integer i = 'a'; }
 @IsTest(testFor='ApexClass:Sb_TF_Enum') private class Sb_TF_6 {}
 // next class
 @IsTest(testFor='ApexTrigger:Sb_TF_Trg') private class Sb_TF_7 {}
-// next class
-@IsTest(testFor='apextrigger:sb_tf_trg') private class Sb_TF_8 {}
 // next class
 @IsTest(testFor='ApexTrigger:Sb_TF_Nope') private class Sb_TF_9 {}
 // next class
@@ -117,8 +112,6 @@ trigger Sb_TF_BrokenTrg on Account (before insert) { Integer i = 'a'; }
 // next class
 @IsTest(testFor='ApexTrigger:a.b.c') private class Sb_TF_50 {}
 // next class
-@IsTest(testFor='ApexClass:Sb_TF_Broken') private class Sb_TF_51 {}
-// next class
 @IsTest(testFor='ApexTrigger:Sb_TF_BrokenTrg') private class Sb_TF_52 {}
 // next class
 @IsTest(testFor='ApexClass:Sb_TF_53') private class Sb_TF_53 {}
@@ -132,8 +125,6 @@ trigger Sb_TF_BrokenTrg on Account (before insert) { Integer i = 'a'; }
 @IsTest(testFor='ApexTrigger:Sb_Event_Trg') private class Sb_TF_57 {}
 // next class
 @IsTest(testFor='ApexTrigger:sb_event_trg') private class Sb_TF_58 {}
-// next class
-@IsTest(testFor='ApexTrigger:SB_TF_TRG') private class Sb_TF_59 {}
 // next class
 @IsTest(testFor='ApexTrigger:Sb_TF_Trg,') private class Sb_TF_60 {}
 // next class

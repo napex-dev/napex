@@ -7,6 +7,7 @@ import { builtInClasses, dataWeaveScriptClasses, visualforceComponentsOf } from 
 import { isSetupObject } from '@napex/org/saving';
 import type { CheckCache } from '@napex/apex-type-checker';
 import { fakeClasses, packageStubs, type OpenedProject, type SourceUnit } from '../open/index.ts';
+import { projectNames } from './project-names.ts';
 import { reachable, reachableFromScript, unitsWhenNeeded } from './reach.ts';
 import { readSetupData } from '../setup/index.ts';
 import { withSeededRecordTypes } from './seeded-record-types.ts';
@@ -54,6 +55,7 @@ export function assembleRun(opened: OpenedProject, { seed: given = [], checkCach
     namespace: project.namespace,
     featureParameters: project.featureParameters,
     pages: project.pages,
+    names: projectNames(project),
     ...connectedPorts(project.flows, namespacesOf(project)),
     checkCache,
     census,

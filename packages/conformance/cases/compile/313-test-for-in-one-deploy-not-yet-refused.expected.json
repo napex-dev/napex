@@ -1,0 +1,10 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_TF_Trg","problem":null},
+    {"name":"Sb_TF_Broken","problem":{"message":"Illegal assignment from String to Integer","line":2}},
+    {"name":"Sb_TF_8","problem":{"message":"Invalid value for property testFor expected Apex trigger sb_tf_trg not found","line":1}},
+    {"name":"Sb_TF_51","problem":{"message":"Dependent class is invalid and needs recompilation:\n Class Sb_TF_Broken : Illegal assignment from String to Integer","line":2}},
+    {"name":"Sb_TF_59","problem":{"message":"Invalid value for property testFor expected Apex trigger SB_TF_TRG not found","line":1}}
+  ]
+}

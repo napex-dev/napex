@@ -4,8 +4,9 @@ import { NotImplementedError } from '@napex/apex-model';
 import type * as A from '@napex/apex-parser';
 import { formatStatic, type StaticType } from '../types/static-type.ts';
 import { ANNOTATION_TABLES, type PropertyType } from './annotation-properties.ts';
-import type { UserClass } from './classes.ts';
+import { namespaceOf, type UserClass } from './classes.ts';
 import type { Declaration } from './modifiers.ts';
+import type { ProjectNames } from './project-names.ts';
 
 type Declared = Pick<Declaration, 'kind' | 'annotations' | 'nested' | 'owner'> & { field?: A.FieldDecl };
 
@@ -19,6 +20,7 @@ interface Checking {
   table: { lookup(name: string, from: UserClass): UserClass | undefined };
   natives: { findClass(name: string): { constructors?: readonly unknown[] } | undefined };
   orgTypes?: { sobject(name: string): unknown };
+  names?: ProjectNames;
 }
 
 interface Site {
@@ -47,6 +49,7 @@ const SLDS_ICON = /^slds:(standard|custom|action|utility|doctype):[^:]+$/;
 const RESOURCE_ICON = /^resource:[^:]+:[^:]+$/;
 const COMPONENT_NAME = /^[^:\s-]+-.+$/;
 const TEST_TARGETS: Record<string, string> = { apexclass: 'class', apextrigger: 'trigger' };
+const SECOND_TARGET = /\s.*:/;
 const NAME = /^(?!(?:true|false|null)$)[a-z_]\w*$/i;
 
 const readValue = (text: string): Value => {
@@ -233,13 +236,32 @@ function checkTestProperties({ ck, cls, declared, report }: Site, given: Given) 
   if (declared.kind === 'methods' && ofOwner?.toLowerCase() === 'true' && is(given.get('seealldata'), 'true')) report(`${parallel} cannot have any methods annotated with @isTest(SeeAllData=true)`);
 
   const targets = given.get('testfor')?.text;
-  if (targets === undefined) return;
-  if (targets.trim() === '') return report('Required property is missing: testFor');
-  for (const target of targets.split(',').map((t) => t.trim()).filter(Boolean)) {
-    const [prefix, name, ...more] = target.split(':');
-    const kind = name === undefined ? undefined : TEST_TARGETS[prefix!.toLowerCase()];
-    if (!kind) report(`Invalid prefix for property testFor. Specify ${target} in the format 'prefix:name, ...' where prefix is ApexClass: OR ApexTrigger:. Use commas to separate multiple type names in the same format.`);
-    else if (!name || more.length) report(`Invalid value for property testFor, expected Apex ${kind} name is missing or empty`);
-    else if (kind === 'class' && !name.includes('.') && !name.includes('__') && !ck.table.lookup(name, cls)) report(`Invalid value for property testFor expected Apex class ${name} not found`);
+  if (targets === undefined || declared.nested) return;
+  const problem = targets.trim() === '' ? 'Required property is missing: testFor' : firstOf(targets.split(','), (target) => targetProblem(ck, cls, target.trim()));
+  if (problem) report(problem);
+}
+
+function firstOf<T, R>(items: readonly T[], answer: (item: T) => R | undefined): R | undefined {
+  for (const item of items) {
+    const found = answer(item);
+    if (found !== undefined) return found;
   }
+  return undefined;
+}
+
+function targetProblem(ck: Checking, cls: UserClass, target: string): string | undefined {
+  if (!target) return undefined;
+  const colon = target.indexOf(':');
+  const kind = TEST_TARGETS[target.slice(0, Math.max(colon, 0)).toLowerCase()];
+  if (!kind) return `Invalid prefix for property testFor. Specify ${target} in the format 'prefix:name, ...' where prefix is ApexClass: OR ApexTrigger:. Use commas to separate multiple type names in the same format.`;
+  const name = target.slice(colon + 1);
+  if (!name || SECOND_TARGET.test(name)) return `Invalid value for property testFor, expected Apex ${kind} name is missing or empty`;
+  return isHeld(ck, cls, kind, name.replace(/\.+$/, '')) ? undefined : `Invalid value for property testFor expected Apex ${kind} ${name} not found`;
+}
+
+function isHeld({ table, names }: Checking, cls: UserClass, kind: string, name: string): boolean {
+  const namespace = namespaceOf(cls) ?? names?.namespace;
+  const bare = namespace && name.toLowerCase().startsWith(`${namespace.toLowerCase()}.`) ? name.slice(namespace.length + 1) : name;
+  if (kind === 'class') return !!table.lookup(bare, cls) || (names ? names.hasPackageClass(name) : name.includes('.'));
+  return !names || names.hasTrigger(bare) || (!!namespace && names.hasTrigger(`${namespace}.${bare}`));
 }

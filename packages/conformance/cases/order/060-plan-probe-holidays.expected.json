@@ -1,0 +1,243 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "insert statements=1 rows=1, memory ActivityDate,Id,Name"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "insert row created by me true, modified by me true, created set true, created=modified true, modstamp=modified true, allday true"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "update statements=1 rows=1, memory ActivityDate,Id,Name"
+    },
+    {
+      "line": 53,
+      "level": "DEBUG",
+      "message": "update row name Ord Hol A2, created kept true, modified by me true, modified not before true, modstamp=modified true"
+    },
+    {
+      "line": 61,
+      "level": "DEBUG",
+      "message": "refused insert System.DmlException FIELD_INTEGRITY_EXCEPTION | Insert failed. First exception on row 0; first error: FIELD_INTEGRITY_EXCEPTION, The holiday end time must occur after the start time: End Time In Minutes From Midnight: [EndTimeInMinutes] | (EndTimeInMinutes)"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "refused insert statements=1 rows=1, id null, memory ActivityDate,EndTimeInMinutes,IsAllDay,Name,StartTimeInMinutes, rows made 1"
+    },
+    {
+      "line": 68,
+      "level": "DEBUG",
+      "message": "partial insert statements=1 rows=2, good saved, bad FIELD_INTEGRITY_EXCEPTION | The holiday end time must occur after the start time: End Time In Minutes From Midnight | (EndTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [DurationInMinutes] | (DurationInMinutes), rows made 2"
+    },
+    {
+      "line": 69,
+      "level": "DEBUG",
+      "message": "partial insert memory good true ActivityDate,Id,Name, bad false ActivityDate,EndTimeInMinutes,IsAllDay,Name,StartTimeInMinutes"
+    },
+    {
+      "line": 76,
+      "level": "DEBUG",
+      "message": "whole insert FIELD_INTEGRITY_EXCEPTION row 1 | Insert failed. First exception on row 1; first error: FIELD_INTEGRITY_EXCEPTION, The holiday end time must occur after the start time: End Time In Minutes From Midnight: [EndTimeInMinutes]"
+    },
+    {
+      "line": 78,
+      "level": "DEBUG",
+      "message": "whole insert statements=1 rows=2, good id null, memory ActivityDate,Name, rows made 2"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "a no name: REQUIRED_FIELD_MISSING | Required fields are missing: [Name] | (Name)"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "b long name: STRING_TOO_LONG | Holiday Name: data value too large: Ord Hol xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80) | (Name)"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "c no name, end before start: FIELD_INTEGRITY_EXCEPTION | The holiday end time must occur after the start time: End Time In Minutes From Midnight | (EndTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [DurationInMinutes] | (DurationInMinutes)"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "d long name, end before start: STRING_TOO_LONG | Holiday Name: data value too large: Ord Hol xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80) | (Name)"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "e no name, no minutes: REQUIRED_FIELD_MISSING | Required fields are missing: [StartTimeInMinutes] | (StartTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [EndTimeInMinutes] | (EndTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [DurationInMinutes] | (DurationInMinutes)"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "f long name, no minutes: STRING_TOO_LONG | Holiday Name: data value too large: Ord Hol xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80) | (Name)"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "g no name, end past midnight: NUMBER_OUTSIDE_VALID_RANGE | The holiday end time must be between 0 and 1440 minute (24 hour) | (EndTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [DurationInMinutes] | (DurationInMinutes)"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "h long name, end past midnight: STRING_TOO_LONG | Holiday Name: data value too large: Ord Hol xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80) | (Name)"
+    },
+    {
+      "line": 91,
+      "level": "DEBUG",
+      "message": "i no name, recurrence with no day: FIELD_INTEGRITY_EXCEPTION | The recurring holiday has no occurrence.: Recurrence End | (RecurrenceEndDateOnly)"
+    },
+    {
+      "line": 93,
+      "level": "DEBUG",
+      "message": "update end before start: FIELD_INTEGRITY_EXCEPTION | The holiday end time must occur after the start time: End Time In Minutes From Midnight | (EndTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [ActivityDateTime] | (ActivityDateTime)"
+    },
+    {
+      "line": 94,
+      "level": "DEBUG",
+      "message": "update no name, end before start: FIELD_INTEGRITY_EXCEPTION | The holiday end time must occur after the start time: End Time In Minutes From Midnight | (EndTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [ActivityDateTime] | (ActivityDateTime)"
+    },
+    {
+      "line": 95,
+      "level": "DEBUG",
+      "message": "update long name, end before start: STRING_TOO_LONG | Holiday Name: data value too large: Ord Hol xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (max length=80) | (Name)"
+    },
+    {
+      "line": 96,
+      "level": "DEBUG",
+      "message": "after refused updates name Ord Hol A2, allday true"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "only start missing: REQUIRED_FIELD_MISSING | Required fields are missing: [EndTimeInMinutes] | (EndTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [DurationInMinutes] | (DurationInMinutes)"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "only end given: REQUIRED_FIELD_MISSING | Required fields are missing: [StartTimeInMinutes] | (StartTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [DurationInMinutes] | (DurationInMinutes)"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "end equals start: FIELD_INTEGRITY_EXCEPTION | The holiday end time must occur after the start time: End Time In Minutes From Midnight | (EndTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [DurationInMinutes] | (DurationInMinutes)"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "recurring insert, end before start: FIELD_INTEGRITY_EXCEPTION | The holiday end time must occur after the start time: End Time In Minutes From Midnight | (EndTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [DurationInMinutes] | (DurationInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [RecurrenceStartDateTime] | (RecurrenceStartDateTime)"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "recurring insert, no end: REQUIRED_FIELD_MISSING | Required fields are missing: [EndTimeInMinutes] | (EndTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [DurationInMinutes] | (DurationInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [RecurrenceStartDateTime] | (RecurrenceStartDateTime)"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "recurring update, end before start: FIELD_INTEGRITY_EXCEPTION | The holiday end time must occur after the start time: End Time In Minutes From Midnight | (EndTimeInMinutes)"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "timed update, end before start: FIELD_INTEGRITY_EXCEPTION | The holiday end time must occur after the start time: End Time In Minutes From Midnight | (EndTimeInMinutes)"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "timed update, null end: REQUIRED_FIELD_MISSING | Required fields are missing: [EndTimeInMinutes] | (EndTimeInMinutes)"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "timed update, null both: REQUIRED_FIELD_MISSING | Required fields are missing: [StartTimeInMinutes] | (StartTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [EndTimeInMinutes] | (EndTimeInMinutes)"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "timed update with its date, end before start: FIELD_INTEGRITY_EXCEPTION | The holiday end time must occur after the start time: End Time In Minutes From Midnight | (EndTimeInMinutes)"
+    },
+    {
+      "line": 99,
+      "level": "DEBUG",
+      "message": "all-day update to timed, no minutes: REQUIRED_FIELD_MISSING | Required fields are missing: [StartTimeInMinutes] | (StartTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [EndTimeInMinutes] | (EndTimeInMinutes) ;; REQUIRED_FIELD_MISSING | Required fields are missing: [ActivityDateTime] | (ActivityDateTime)"
+    },
+    {
+      "line": 122,
+      "level": "DEBUG",
+      "message": "thrown with no minutes: 1 | Update failed. First exception on row 0 with id 0C09O000000sZGvSAM; first error: REQUIRED_FIELD_MISSING, Required fields are missing: [StartTimeInMinutes]: [StartTimeInMinutes]"
+    },
+    {
+      "line": 127,
+      "level": "DEBUG",
+      "message": "unlinked twice System.ListException: Duplicate id in list: <holiday>"
+    },
+    {
+      "line": 131,
+      "level": "DEBUG",
+      "message": "triggerable false, undeletable false"
+    },
+    {
+      "line": 137,
+      "level": "DEBUG",
+      "message": "delete statements=1 rows=1, left 0, with ALL ROWS 0"
+    },
+    {
+      "line": 143,
+      "level": "DEBUG",
+      "message": "linked delete DELETE_FAILED | ()"
+    },
+    {
+      "line": 145,
+      "level": "DEBUG",
+      "message": "linked delete statements=1 rows=1, left 1"
+    },
+    {
+      "line": 148,
+      "level": "DEBUG",
+      "message": "partial delete statements=1 rows=3"
+    },
+    {
+      "line": 149,
+      "level": "DEBUG",
+      "message": "partial delete row true "
+    },
+    {
+      "line": 149,
+      "level": "DEBUG",
+      "message": "partial delete row false DELETE_FAILED | The holiday you are attempting to delete is in use by business hours. To delete the holiday, you must first remove it from all business hours through the <A href=/<holiday>>holiday detail page</A>.: \n | ()"
+    },
+    {
+      "line": 149,
+      "level": "DEBUG",
+      "message": "partial delete row false INVALID_CROSS_REFERENCE_KEY | id does not exist | ()"
+    },
+    {
+      "line": 150,
+      "level": "DEBUG",
+      "message": "partial delete left unlinked 0, linked 1"
+    },
+    {
+      "line": 154,
+      "level": "DEBUG",
+      "message": "linked twice System.ListException: Duplicate id in list: <holiday>"
+    },
+    {
+      "line": 157,
+      "level": "DEBUG",
+      "message": "rolled back, rows made 0, linked 1"
+    }
+  ],
+  "exception": null
+}

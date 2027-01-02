@@ -1,0 +1,143 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "update: System.TypeException: DML not allowed on BusinessHours, statements=1 rows=1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "upsert existing: System.TypeException: DML not allowed on BusinessHours, statements=1 rows=1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "upsert new: System.TypeException: DML not allowed on BusinessHours, statements=1 rows=1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "delete: System.TypeException: DML operation DELETE not allowed on BusinessHours, statements=1 rows=1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "update queried: System.TypeException: DML not allowed on BusinessHours, statements=1 rows=1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "insert allOrNone false: System.TypeException: DML not allowed on BusinessHours, statements=1 rows=1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "update allOrNone false: System.TypeException: DML not allowed on BusinessHours, statements=1 rows=1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "delete allOrNone false: System.TypeException: DML operation DELETE not allowed on BusinessHours, statements=1 rows=1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "insert two: System.TypeException: DML not allowed on BusinessHours, statements=1 rows=2"
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "partial two results 2"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "insert two allOrNone false: accepted, statements=1 rows=2"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "insert empty list: accepted, statements=0 rows=0"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "insert two partial row false id false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | DML not allowed on BusinessHours | ()"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "insert two partial row false id false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | DML not allowed on BusinessHours | ()"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "insert two partial: accepted, statements=1 rows=2"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "after it, ids false false, more rows 0"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "update two partial row false id true CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | DML not allowed on BusinessHours | ()"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "update two partial row false id false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | DML not allowed on BusinessHours | ()"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "update two partial: accepted, statements=1 rows=2"
+    },
+    {
+      "line": 60,
+      "level": "DEBUG",
+      "message": "after it, plain name Sb Plain"
+    },
+    {
+      "line": 62,
+      "level": "DEBUG",
+      "message": "delete list partial row false (Database.Error[getFields=();getMessage=DML operation DELETE not allowed on BusinessHours;getStatusCode=DELETE_FAILED;])"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "delete list partial: accepted, statements=1 rows=1"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "insert one in a list partial row false id false CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY | DML not allowed on BusinessHours | ()"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "insert one in a list partial: accepted, statements=1 rows=1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "update one in a list: System.TypeException: DML not allowed on BusinessHours, statements=1 rows=1"
+    },
+    {
+      "line": 22,
+      "level": "DEBUG",
+      "message": "delete one in a list: System.TypeException: DML operation DELETE not allowed on BusinessHours, statements=1 rows=1"
+    },
+    {
+      "line": 70,
+      "level": "DEBUG",
+      "message": "rows kept true, plain name Sb Plain"
+    }
+  ],
+  "exception": null
+}

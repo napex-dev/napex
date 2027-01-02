@@ -79,6 +79,44 @@ describe('napex check --fetch-missing', () => {
     expect(readFileSync(join(dir, 'force-app/main/default/labels/Mine.labels-meta.xml'), 'utf8')).toBe(LABELS('Mine', 'Sb_Hello'));
   });
 
+  const SPLIT = (name: string, xmlns = '') =>
+    `<?xml version="1.0" encoding="UTF-8"?>\n<CustomLabel${xmlns}>\n    <fullName>${name}</fullName>\n    <language>en_US</language>\n    <protected>false</protected>\n    <shortDescription>${name}</shortDescription>\n    <value>${name} value</value>\n</CustomLabel>\n`;
+  const XMLNS = ' xmlns="http://soap.sforce.com/2006/04/metadata"';
+  const labelsIn = 'force-app/main/default/labels';
+
+  it('writes a fetched label to a file of its own beside the split labels of the project', async () => {
+    const dir = project({ 'force-app/main/default/classes/Svc.cls': CLS, [`${labelsIn}/Mine.label-meta.xml`]: SPLIT('Mine') });
+    const out = await fetch(dir, labelOrg());
+    expect(out.missing).toEqual([]);
+    expect(out.written).toEqual([`${labelsIn}/Sb_Hello.label-meta.xml`]);
+    expect(tree(join(dir, labelsIn))).toEqual(['Mine.label-meta.xml', 'Sb_Hello.label-meta.xml']);
+    expect(readFileSync(join(dir, labelsIn, 'Sb_Hello.label-meta.xml'), 'utf8')).toBe(SPLIT('Sb_Hello'));
+  });
+
+  it('leaves the CustomLabels file beside split labels alone, and the labels the project has', async () => {
+    const files = { [`${labelsIn}/CustomLabels.labels-meta.xml`]: LABELS('Mine'), [`${labelsIn}/Apart.label-meta.xml`]: SPLIT('Apart') };
+    const dir = project({ 'force-app/main/default/classes/Svc.cls': CLS, ...files });
+    const org = project({ [`src/main/default/labels/CustomLabels.labels-meta.xml`]: LABELS('Mine', 'Apart', 'Sb_Hello') }) + '/src';
+    const out = await fetch(dir, org);
+    expect(out.missing).toEqual([]);
+    expect([out.written, out.merged]).toEqual([[`${labelsIn}/Sb_Hello.label-meta.xml`], []]);
+    for (const [path, text] of Object.entries(files)) expect(readFileSync(join(dir, path), 'utf8')).toBe(text);
+  });
+
+  it('keeps to the CustomLabels folder when the project splits its labels there', async () => {
+    const empty = `<?xml version="1.0" encoding="UTF-8"?>\n<CustomLabels${XMLNS}></CustomLabels>\n`;
+    const dir = project({
+      'force-app/main/default/classes/Svc.cls': CLS,
+      [`${labelsIn}/CustomLabels/CustomLabels.labels-meta.xml`]: empty,
+      [`${labelsIn}/CustomLabels/Mine.label-meta.xml`]: SPLIT('Mine', XMLNS),
+    });
+    const out = await fetch(dir, labelOrg());
+    expect(out.missing).toEqual([]);
+    expect(out.written).toEqual([`${labelsIn}/CustomLabels/Sb_Hello.label-meta.xml`]);
+    expect(readFileSync(join(dir, labelsIn, 'CustomLabels/Sb_Hello.label-meta.xml'), 'utf8')).toBe(SPLIT('Sb_Hello', XMLNS));
+    expect(readFileSync(join(dir, labelsIn, 'CustomLabels/CustomLabels.labels-meta.xml'), 'utf8')).toBe(empty);
+  });
+
   it('retrieves the fields of relationship paths, record types, profiles and permission sets too', async () => {
     const meta = 'xmlns="http://soap.sforce.com/2006/04/metadata"';
     const fake =

@@ -2,7 +2,7 @@
 
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { diskTree, slashed } from '@napex/schema';
 import { readSfdxProject, type OpenedProject, type ProjectFlags } from '../open/index.ts';
 import { runSf, sfReason } from '@napex/real-org';
@@ -98,6 +98,17 @@ export async function fetchMissing(opts: FetchOptions): Promise<FetchResult> {
     for (const f of files) {
       const roots = [opts.into, ...project.config.sources.map((s) => resolve(project.base, s.path))];
       if (f.path.endsWith('.labels-meta.xml')) {
+        const folder = splitLabelsFolderOf(roots);
+        if (folder) {
+          for (const { name, content } of splitLabels(f.content, folder)) {
+            if (project.labels.has(name.toLowerCase())) continue;
+            const to = join(folder, `${name}.label-meta.xml`);
+            writeFileSync(to, content);
+            written.push(shownOf(to));
+            changed = true;
+          }
+          continue;
+        }
         const home = labelsFileOf(roots) ?? join(opts.into, f.path);
         if (existsSync(home)) {
           const merged = mergeLabels(readFileSync(home, 'utf8'), f.content);
@@ -135,8 +146,27 @@ function labelsFileOf(roots: string[]): string | undefined {
   return undefined;
 }
 
+function splitLabelsFolderOf(roots: string[]): string | undefined {
+  for (const root of roots) {
+    const [first] = diskTree(root).files('label');
+    if (first) return dirname(first.path);
+  }
+  return undefined;
+}
+
+const labelNameOf = (block: string): string | undefined => /<fullName>([\s\S]*?)<\/fullName>/.exec(block)?.[1]?.trim();
+
+function splitLabels(retrieved: string, folder: string): { name: string; content: string }[] {
+  const xmlns = basename(folder) === 'CustomLabels' ? ' xmlns="http://soap.sforce.com/2006/04/metadata"' : '';
+  return [...retrieved.matchAll(/([ \t]*)<labels>([\s\S]*?)<\/labels>/g)].flatMap(([, indent, body]) => {
+    const name = labelNameOf(body!);
+    const content = `<?xml version="1.0" encoding="UTF-8"?>\n<CustomLabel${xmlns}>${body!.replaceAll(`\n${indent}`, '\n')}</CustomLabel>\n`;
+    return name ? [{ name, content }] : [];
+  });
+}
+
 function mergeLabels(existing: string, retrieved: string): string | null {
-  const nameOf = (block: string) => /<fullName>([\s\S]*?)<\/fullName>/.exec(block)?.[1]?.trim().toLowerCase();
+  const nameOf = (block: string) => labelNameOf(block)?.toLowerCase();
   const have = new Set([...existing.matchAll(/<labels>[\s\S]*?<\/labels>/g)].map((m) => nameOf(m[0])));
   const added = [...retrieved.matchAll(/^([ \t]*)<labels>[\s\S]*?<\/labels>/gm)].filter((m) => !have.has(nameOf(m[0])));
   const close = existing.lastIndexOf('</CustomLabels>');

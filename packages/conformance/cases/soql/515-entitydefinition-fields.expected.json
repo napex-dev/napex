@@ -1,0 +1,268 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 13,
+      "level": "DEBUG",
+      "message": "defaultcompactlayoutid,defaultimplementation,deploymentstatus,detailurl,developername,durableid,editdefinitionurl,editurl,extendedby,extendsinterfaces,externalsharingmodel,hassubtypes,helpsettingpagename,helpsettingpageurl,id,implementedby,implementsinterfaces,internalsharingmodel,isapextriggerable,isautoactivitycaptureenabled,iscompactlayoutable,iscustomizable,iscustomsetting,isdeprecatedandhidden,isevercreatable,iseverdeletable,iseverupdatable,isfeedenabled,isidenabled,isinterface,islayoutable,ismruenabled,isprocessenabled,isqueryable,isreplicateable,isretrieveable,issearchable,issearchlayoutable,issubtype,istriggerable,isworkflowenabled,keyprefix,label,lastmodifiedbyid,lastmodifieddate,masterlabel,namespaceprefix,newurl,plurallabel,publisherid,qualifiedapiname,recordtypessupported,runninguserentityaccessid"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "defaultcompactlayoutid = Account.SYSTEM | Sb_Open__c.SYSTEM"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "defaultimplementation = null | null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "deploymentstatus = null | Deployed"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "detailurl = /{ID} | /{ID}"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "developername = Account | Sb_Open"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "durableid = Account | 01I.. 15"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "editdefinitionurl = null | /01I../e"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "editurl = /{ID}/e | /{ID}/e"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "extendedby = null | null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "extendsinterfaces = null | null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "externalsharingmodel = Private | ReadWrite"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "hassubtypes = false | false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "helpsettingpagename = null | null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "helpsettingpageurl = null | null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "id = 000000000000000AAA | 000000000000000AAA"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "implementedby = null | null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "implementsinterfaces = null | null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "internalsharingmodel = ReadWrite | ReadWrite"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "isapextriggerable = true | true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "isautoactivitycaptureenabled = false | false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "iscompactlayoutable = true | true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "iscustomizable = true | true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "iscustomsetting = false | false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "isdeprecatedandhidden = false | false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "isevercreatable = true | true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "iseverdeletable = true | true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "iseverupdatable = true | true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "isfeedenabled = true | false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "isidenabled = true | true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "isinterface = false | false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "islayoutable = true | true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "ismruenabled = true | false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "isprocessenabled = true | true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "isqueryable = true | true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "isreplicateable = true | true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "isretrieveable = true | true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "issearchable = true | false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "issearchlayoutable = true | false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "issubtype = false | false"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "istriggerable = true | true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "isworkflowenabled = true | true"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "keyprefix = 001 | a.. 3"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "label = Account | Sb Open"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "masterlabel = Account | Sb Open"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "namespaceprefix = null | null"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "newurl = /001/e | /a../e"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "plurallabel = Accounts | Sb Opens"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "publisherid = System | <local>"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "qualifiedapiname = Account | Sb_Open__c"
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "recordtypessupported = RecordTypesSupported@.. | RecordTypesSupported@.."
+    },
+    {
+      "line": 23,
+      "level": "DEBUG",
+      "message": "runninguserentityaccessid = Account.005.. | 01I.. 21"
+    }
+  ],
+  "exception": null
+}

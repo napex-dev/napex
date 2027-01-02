@@ -1,0 +1,248 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "46"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Account | Account | null | Account | Account | Accounts | Account | 001 | ReadWrite | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AccountChangeEvent | AccountChangeEvent | null | Account Change Event | Account Change Event | Account Change Event | AccountChangeEvent | 1CE | ReadWrite | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AccountContactRole | AccountContactRole | null | Account Contact Role | Account Contact Role | Account Contact Roles | AccountContactRole | 02Z | ControlledByParent | ControlledByParent | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AccountHistory | AccountHistory | null | Account History | Account History | Account History | AccountHistory | 017 | ReadWrite | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "AccountShare | AccountShare | null | Account Share | Account Share | Account Share | AccountShare | 00r | ReadWrite | ReadWrite | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ActivityHistory | ActivityHistory | null | Activity History | Activity History | Activity History | ActivityHistory | null | ReadWrite | ReadWrite | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ApexClass | ApexClass | null | Apex Class | Apex Class | Apex Classes | ApexClass | 01p | ReadWrite | ReadWrite | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Asset | Asset | null | Asset | Asset | Assets | Asset | 02i | ReadWrite | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Campaign | Campaign | null | Campaign | Campaign | Campaigns | Campaign | 701 | FullAccess | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "CampaignMember | CampaignMember | null | Campaign Member | Campaign Member | Campaign Members | CampaignMember | 00v | ControlledByCampaign | ControlledByCampaign | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Case | Case | null | Case | Case | Cases | Case | 500 | ReadWriteTransfer | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Contact | Contact | null | Contact | Contact | Contacts | Contact | 003 | ReadWrite | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ContentDocument | ContentDocument | null | Content Document | Content Document | Content Documents | ContentDocument | 069 | Private | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "ContentVersion | ContentVersion | null | Content Version | Content Version | Content Versions | ContentVersion | 068 | Private | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Contract | Contract | null | Contract | Contract | Contracts | Contract | 800 | ReadWrite | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "EmailMessage | EmailMessage | null | Email Message | Email Message | Email Messages | EmailMessage | 02s | ReadWrite | ReadWrite | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "EntityDefinition | EntityDefinition | null | Entity Definition | Entity Definition | Entity Definitions | EntityDefinition | 4ie | ReadWrite | ReadWrite | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Event | Event | null | Event | Event | Events | Event | 00U | Private | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Group | Group | null | Group | Group | Group | Group | 00G | ReadWrite | ReadWrite | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Lead | Lead | null | Lead | Lead | Leads | Lead | 00Q | ReadWriteTransfer | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Name | Name | null | Name | Name | Names | Name | null | ReadWrite | ReadWrite | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Opportunity | Opportunity | null | Opportunity | Opportunity | Opportunities | Opportunity | 006 | ReadWrite | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "OpportunityLineItem | OpportunityLineItem | null | Opportunity Product | Opportunity Product | Opportunity Products | OpportunityLineItem | 00k | ReadWrite | ReadWrite | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Order | Order | null | Order | Order | Orders | Order | 801 | ReadWrite | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "OrderItem | OrderItem | null | Order Product | Order Product | Order Products | OrderItem | 802 | ReadWrite | ReadWrite | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Organization | Organization | null | Organization | Organization | Organizations | Organization | 00D | ReadWrite | ReadWrite | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Pricebook2 | Pricebook2 | null | Price Book | Price Book | Price Books | Pricebook2 | 01s | ReadSelect | ReadSelect | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Product2 | Product2 | null | Product | Product | Products | Product2 | 01t | ReadWrite | ReadWrite | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Profile | Profile | null | Profile | Profile | Profiles | Profile | 00e | ReadWrite | ReadWrite | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "RecordType | RecordType | null | Record Type | Record Type | Record Types | RecordType | 012 | ReadWrite | ReadWrite | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_Child__c | Sb_Child | null | Sb Child | Sb Child | Sb Childs | 01I..15 | ..3 | ControlledByParent | ControlledByParent | Deployed | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_Entity__mdt | Sb_Entity | null | Sb Entity | Sb Entity | Sb Entities | 01I..15 | ..3 | ReadWrite | Private | Deployed | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_Event__e | Sb_Event | null | Sb Event | Sb Event | Sb Events | 01I..15 | ..3 | ReadWrite | Private | Deployed | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_Hier__c | Sb_Hier | null | Sb Hier | Sb Hier | Sb Hier | 01I..15 | ..3 | ReadWrite | ReadWrite | Deployed | true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_Hist__History | Sb_Hist__History | null | History: Sb Hist | History: Sb Hist | History: Sb Hist | 01I..23 | ..3 | ReadWrite | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_Hist__c | Sb_Hist | null | Sb Hist | Sb Hist | Sb Hists | 01I..15 | ..3 | ReadWrite | Private | Deployed | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_List__c | Sb_List | null | Sb List | Sb List | Sb List | 01I..15 | ..3 | ReadWrite | ReadWrite | Deployed | true"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_OpenRead__c | Sb_OpenRead | null | Sb OpenRead | Sb OpenRead | Sb OpenReads | 01I..15 | ..3 | ReadWrite | Read | Deployed | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_Open__c | Sb_Open | null | Sb Open | Sb Open | Sb Opens | 01I..15 | ..3 | ReadWrite | ReadWrite | Deployed | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_Private__Share | Sb_Private__Share | null | Share: Sb Private | Share: Sb Private | Share: Sb Private | 01I..21 | ..3 | Private | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_Private__c | Sb_Private | null | Sb Private | Sb Private | Sb Privates | 01I..15 | ..3 | Private | Private | Deployed | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Sb_Readonly__c | Sb_Readonly | null | Sb Readonly | Sb Readonly | Sb Readonlys | 01I..15 | ..3 | Read | Read | Deployed | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Solution | Solution | null | Solution | Solution | Solutions | Solution | 501 | ReadWrite | ReadWrite | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "Task | Task | null | Task | Task | Tasks | Task | 00T | Private | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "User | User | null | User | User | Users | User | 005 | Read | Private | null | false"
+    },
+    {
+      "line": 17,
+      "level": "DEBUG",
+      "message": "btcdev__QueueableJobSetting__mdt | QueueableJobSetting | btcdev | Queueable Job Setting | Queueable Job Setting | Queueable Job Settings | 01I..15 | ..3 | ReadWrite | Private | Deployed | false"
+    },
+    {
+      "line": 20,
+      "level": "DEBUG",
+      "message": "missing Sb_Open__Share"
+    }
+  ],
+  "exception": null
+}

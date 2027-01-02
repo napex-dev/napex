@@ -1,0 +1,18 @@
+{
+  "apiVersion": "68.0",
+  "classes": [
+    {"name":"Sb_EdAccepted","problem":null},
+    {"name":"Sb_EdQuery1","problem":null},
+    {"name":"Sb_EdQuery2","problem":null},
+    {"name":"Sb_EdQuery3","problem":null},
+    {"name":"Sb_EdQuery4","problem":{"message":"SELECT QualifiedApiName, COUNT(Id) FROM EntityDefinition GROUP\n                               ^\nERROR at Row:1:Column:32\nfield Id does not support aggregate operator COUNT","line":3}},
+    {"name":"Sb_EdQuery5","problem":null},
+    {"name":"Sb_EdQuery6","problem":{"message":"QualifiedApiName FROM EntityDefinition WHERE Description = 'x'\n                                             ^\nERROR at Row:1:Column:53\nNo such column 'Description' on entity 'EntityDefinition'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.","line":3}},
+    {"name":"Sb_EdQuery7","problem":{"message":"SObject type does not allow locking rows","line":3},"others":[{"message":"Cannot lock rows for an SObject type that can not be updated: EntityDefinition","line":3}]},
+    {"name":"Sb_Ed_insert","problem":{"message":"DML operation Insert not allowed on EntityDefinition","line":2}},
+    {"name":"Sb_Ed_update","problem":{"message":"DML operation Update not allowed on EntityDefinition","line":2}},
+    {"name":"Sb_Ed_delete","problem":{"message":"DML operation Delete not allowed on EntityDefinition","line":2}},
+    {"name":"Sb_Ed_upsert","problem":null},
+    {"name":"Sb_EdMade","problem":{"message":"Field is not writeable: EntityDefinition.QualifiedApiName","line":2},"others":[{"message":"Field is not writeable: EntityDefinition.Label","line":2}]}
+  ]
+}

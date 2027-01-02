@@ -238,6 +238,12 @@ export function isCustomMetadata(d: SObjectDescribe): boolean {
   return lowerName(d.name).endsWith('__mdt');
 }
 
+export const isEntityDefinition = (d: SObjectDescribe): boolean => d.name === 'EntityDefinition';
+
+export const hiddenFromApex = (d: SObjectDescribe, f: FieldDescribe): boolean => !!f.hidden && isEntityDefinition(d);
+
+export const refusesAggregates = (d: SObjectDescribe): boolean => isCustomMetadata(d) || isEntityDefinition(d);
+
 export function setField(s: SObjectState, f: FieldDescribe, value: Value): void {
   if (s.readOnly) {
     const e = new ApexException('System.FinalException', 'Record is read-only');

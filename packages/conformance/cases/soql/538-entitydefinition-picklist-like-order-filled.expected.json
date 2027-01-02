@@ -1,0 +1,88 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND InternalSharingModel = 'Private' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND InternalSharingModel = 'ReadWrite' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND InternalSharingModel IN ('Private') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND InternalSharingModel LIKE 'Priv%' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND ExternalSharingModel = 'Private' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND DeploymentStatus = 'Deployed' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND Label LIKE 'acc%' => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND Label IN ('account', 'task') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND DeveloperName = 'sb_open' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Task', 'Sb_Private__c', 'Sb_Open__c') AND IsCustomSetting = false => 4 Account Sb_Open__c Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Task' AND InternalSharingModel = 'Private' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account') ORDER BY QualifiedApiName DESC => 3 Sb_Open__c Contact Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Task', 'Sb_Private__c', 'Order', 'OrderItem', 'Order__c', 'Account') ORDER BY NamespacePrefix, QualifiedApiName => 5 Account Order OrderItem Sb_Private__c Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId IN ('Account', 'Contact') => 2 Account Contact"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId IN ('Contact', 'Account') => 2 Account Contact"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId IN ('Task', 'Account', 'Lead') => 3 Account Lead Task"
+    }
+  ],
+  "exception": null
+}

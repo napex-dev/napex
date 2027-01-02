@@ -1,0 +1,218 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "DurableId ASC, QualifiedApiName => Sb_Open__c=01I.. Account=Account ActivityHistory=ActivityHistory Campaign=Campaign Case=Case Lead=Lead Task=Task"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "DurableId DESC, QualifiedApiName => Task=Task Lead=Lead Case=Case Campaign=Campaign ActivityHistory=ActivityHistory Account=Account Sb_Open__c=01I.."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "DurableId ASC NULLS FIRST, QualifiedApiName => Sb_Open__c=01I.. Account=Account ActivityHistory=ActivityHistory Campaign=Campaign Case=Case Lead=Lead Task=Task"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "DurableId ASC NULLS LAST, QualifiedApiName => Sb_Open__c=01I.. Account=Account ActivityHistory=ActivityHistory Campaign=Campaign Case=Case Lead=Lead Task=Task"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "DurableId DESC NULLS FIRST, QualifiedApiName => Task=Task Lead=Lead Case=Case Campaign=Campaign ActivityHistory=ActivityHistory Account=Account Sb_Open__c=01I.."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "DurableId DESC NULLS LAST, QualifiedApiName => Task=Task Lead=Lead Case=Case Campaign=Campaign ActivityHistory=ActivityHistory Account=Account Sb_Open__c=01I.."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "KeyPrefix ASC, QualifiedApiName => ActivityHistory=null Account=001 Lead=00Q Task=00T Case=500 Campaign=701 Sb_Open__c=a.."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "KeyPrefix DESC, QualifiedApiName => ActivityHistory=null Sb_Open__c=a.. Campaign=701 Case=500 Task=00T Lead=00Q Account=001"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "KeyPrefix ASC NULLS FIRST, QualifiedApiName => ActivityHistory=null Account=001 Lead=00Q Task=00T Case=500 Campaign=701 Sb_Open__c=a.."
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "KeyPrefix ASC NULLS LAST, QualifiedApiName => Account=001 Lead=00Q Task=00T Case=500 Campaign=701 Sb_Open__c=a.. ActivityHistory=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "KeyPrefix DESC NULLS FIRST, QualifiedApiName => ActivityHistory=null Sb_Open__c=a.. Campaign=701 Case=500 Task=00T Lead=00Q Account=001"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "KeyPrefix DESC NULLS LAST, QualifiedApiName => Sb_Open__c=a.. Campaign=701 Case=500 Task=00T Lead=00Q Account=001 ActivityHistory=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "MasterLabel ASC, QualifiedApiName => Account=Account AccountContactRole=Account Contact Role Campaign=Campaign Lead=Lead Pricebook2=Price Book Product2=Product Sb_Hier__c=Sb Hier Sb_Open__c=Sb Open Sb_OpenRead__c=Sb OpenRead Sb_Private__c=Sb Private"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "MasterLabel DESC, QualifiedApiName => Sb_Private__c=Sb Private Sb_OpenRead__c=Sb OpenRead Sb_Open__c=Sb Open Sb_Hier__c=Sb Hier Product2=Product Pricebook2=Price Book Lead=Lead Campaign=Campaign AccountContactRole=Account Contact Role Account=Account"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "MasterLabel ASC NULLS FIRST, QualifiedApiName => Account=Account AccountContactRole=Account Contact Role Campaign=Campaign Lead=Lead Pricebook2=Price Book Product2=Product Sb_Hier__c=Sb Hier Sb_Open__c=Sb Open Sb_OpenRead__c=Sb OpenRead Sb_Private__c=Sb Private"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "MasterLabel ASC NULLS LAST, QualifiedApiName => Account=Account AccountContactRole=Account Contact Role Campaign=Campaign Lead=Lead Pricebook2=Price Book Product2=Product Sb_Hier__c=Sb Hier Sb_Open__c=Sb Open Sb_OpenRead__c=Sb OpenRead Sb_Private__c=Sb Private"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "MasterLabel DESC NULLS FIRST, QualifiedApiName => Sb_Private__c=Sb Private Sb_OpenRead__c=Sb OpenRead Sb_Open__c=Sb Open Sb_Hier__c=Sb Hier Product2=Product Pricebook2=Price Book Lead=Lead Campaign=Campaign AccountContactRole=Account Contact Role Account=Account"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "MasterLabel DESC NULLS LAST, QualifiedApiName => Sb_Private__c=Sb Private Sb_OpenRead__c=Sb OpenRead Sb_Open__c=Sb Open Sb_Hier__c=Sb Hier Product2=Product Pricebook2=Price Book Lead=Lead Campaign=Campaign AccountContactRole=Account Contact Role Account=Account"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "PluralLabel ASC, QualifiedApiName => AccountContactRole=Account Contact Roles Account=Accounts Campaign=Campaigns Lead=Leads Pricebook2=Price Books Product2=Products Sb_Hier__c=Sb Hier Sb_OpenRead__c=Sb OpenReads Sb_Open__c=Sb Opens Sb_Private__c=Sb Privates"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "PluralLabel DESC, QualifiedApiName => Sb_Private__c=Sb Privates Sb_Open__c=Sb Opens Sb_OpenRead__c=Sb OpenReads Sb_Hier__c=Sb Hier Product2=Products Pricebook2=Price Books Lead=Leads Campaign=Campaigns Account=Accounts AccountContactRole=Account Contact Roles"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "PluralLabel ASC NULLS FIRST, QualifiedApiName => AccountContactRole=Account Contact Roles Account=Accounts Campaign=Campaigns Lead=Leads Pricebook2=Price Books Product2=Products Sb_Hier__c=Sb Hier Sb_OpenRead__c=Sb OpenReads Sb_Open__c=Sb Opens Sb_Private__c=Sb Privates"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "PluralLabel ASC NULLS LAST, QualifiedApiName => AccountContactRole=Account Contact Roles Account=Accounts Campaign=Campaigns Lead=Leads Pricebook2=Price Books Product2=Products Sb_Hier__c=Sb Hier Sb_OpenRead__c=Sb OpenReads Sb_Open__c=Sb Opens Sb_Private__c=Sb Privates"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "PluralLabel DESC NULLS FIRST, QualifiedApiName => Sb_Private__c=Sb Privates Sb_Open__c=Sb Opens Sb_OpenRead__c=Sb OpenReads Sb_Hier__c=Sb Hier Product2=Products Pricebook2=Price Books Lead=Leads Campaign=Campaigns Account=Accounts AccountContactRole=Account Contact Roles"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "PluralLabel DESC NULLS LAST, QualifiedApiName => Sb_Private__c=Sb Privates Sb_Open__c=Sb Opens Sb_OpenRead__c=Sb OpenReads Sb_Hier__c=Sb Hier Product2=Products Pricebook2=Price Books Lead=Leads Campaign=Campaigns Account=Accounts AccountContactRole=Account Contact Roles"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "IsCustomSetting ASC, QualifiedApiName => Account=false AccountContactRole=false Campaign=false Lead=false Pricebook2=false Product2=false Sb_Open__c=false Sb_OpenRead__c=false Sb_Private__c=false Sb_Hier__c=true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "IsCustomSetting DESC, QualifiedApiName => Sb_Hier__c=true Account=false AccountContactRole=false Campaign=false Lead=false Pricebook2=false Product2=false Sb_Open__c=false Sb_OpenRead__c=false Sb_Private__c=false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "IsCustomSetting ASC NULLS FIRST, QualifiedApiName => Account=false AccountContactRole=false Campaign=false Lead=false Pricebook2=false Product2=false Sb_Open__c=false Sb_OpenRead__c=false Sb_Private__c=false Sb_Hier__c=true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "IsCustomSetting ASC NULLS LAST, QualifiedApiName => Account=false AccountContactRole=false Campaign=false Lead=false Pricebook2=false Product2=false Sb_Open__c=false Sb_OpenRead__c=false Sb_Private__c=false Sb_Hier__c=true"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "IsCustomSetting DESC NULLS FIRST, QualifiedApiName => Sb_Hier__c=true Account=false AccountContactRole=false Campaign=false Lead=false Pricebook2=false Product2=false Sb_Open__c=false Sb_OpenRead__c=false Sb_Private__c=false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "IsCustomSetting DESC NULLS LAST, QualifiedApiName => Sb_Hier__c=true Account=false AccountContactRole=false Campaign=false Lead=false Pricebook2=false Product2=false Sb_Open__c=false Sb_OpenRead__c=false Sb_Private__c=false"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "DeploymentStatus ASC, QualifiedApiName => Account=null AccountContactRole=null Campaign=null Lead=null Pricebook2=null Product2=null Sb_Hier__c=Deployed Sb_Open__c=Deployed Sb_OpenRead__c=Deployed Sb_Private__c=Deployed"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "DeploymentStatus DESC, QualifiedApiName => Account=null AccountContactRole=null Campaign=null Lead=null Pricebook2=null Product2=null Sb_Hier__c=Deployed Sb_Open__c=Deployed Sb_OpenRead__c=Deployed Sb_Private__c=Deployed"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "DeploymentStatus ASC NULLS FIRST, QualifiedApiName => Account=null AccountContactRole=null Campaign=null Lead=null Pricebook2=null Product2=null Sb_Hier__c=Deployed Sb_Open__c=Deployed Sb_OpenRead__c=Deployed Sb_Private__c=Deployed"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "DeploymentStatus ASC NULLS LAST, QualifiedApiName => Sb_Hier__c=Deployed Sb_Open__c=Deployed Sb_OpenRead__c=Deployed Sb_Private__c=Deployed Account=null AccountContactRole=null Campaign=null Lead=null Pricebook2=null Product2=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "DeploymentStatus DESC NULLS FIRST, QualifiedApiName => Account=null AccountContactRole=null Campaign=null Lead=null Pricebook2=null Product2=null Sb_Hier__c=Deployed Sb_Open__c=Deployed Sb_OpenRead__c=Deployed Sb_Private__c=Deployed"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "DeploymentStatus DESC NULLS LAST, QualifiedApiName => Sb_Hier__c=Deployed Sb_Open__c=Deployed Sb_OpenRead__c=Deployed Sb_Private__c=Deployed Account=null AccountContactRole=null Campaign=null Lead=null Pricebook2=null Product2=null"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "InternalSharingModel ASC, QualifiedApiName => Sb_Private__c=Private Pricebook2=ReadSelect Account=ReadWrite Product2=ReadWrite Sb_Hier__c=ReadWrite Sb_Open__c=ReadWrite Sb_OpenRead__c=ReadWrite Lead=ReadWriteTransfer Campaign=FullAccess AccountContactRole=ControlledByParent"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "InternalSharingModel DESC, QualifiedApiName => AccountContactRole=ControlledByParent Campaign=FullAccess Lead=ReadWriteTransfer Account=ReadWrite Product2=ReadWrite Sb_Hier__c=ReadWrite Sb_Open__c=ReadWrite Sb_OpenRead__c=ReadWrite Pricebook2=ReadSelect Sb_Private__c=Private"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "InternalSharingModel ASC NULLS FIRST, QualifiedApiName => Sb_Private__c=Private Pricebook2=ReadSelect Account=ReadWrite Product2=ReadWrite Sb_Hier__c=ReadWrite Sb_Open__c=ReadWrite Sb_OpenRead__c=ReadWrite Lead=ReadWriteTransfer Campaign=FullAccess AccountContactRole=ControlledByParent"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "InternalSharingModel ASC NULLS LAST, QualifiedApiName => Sb_Private__c=Private Pricebook2=ReadSelect Account=ReadWrite Product2=ReadWrite Sb_Hier__c=ReadWrite Sb_Open__c=ReadWrite Sb_OpenRead__c=ReadWrite Lead=ReadWriteTransfer Campaign=FullAccess AccountContactRole=ControlledByParent"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "InternalSharingModel DESC NULLS FIRST, QualifiedApiName => AccountContactRole=ControlledByParent Campaign=FullAccess Lead=ReadWriteTransfer Account=ReadWrite Product2=ReadWrite Sb_Hier__c=ReadWrite Sb_Open__c=ReadWrite Sb_OpenRead__c=ReadWrite Pricebook2=ReadSelect Sb_Private__c=Private"
+    },
+    {
+      "line": 14,
+      "level": "DEBUG",
+      "message": "InternalSharingModel DESC NULLS LAST, QualifiedApiName => AccountContactRole=ControlledByParent Campaign=FullAccess Lead=ReadWriteTransfer Account=ReadWrite Product2=ReadWrite Sb_Hier__c=ReadWrite Sb_Open__c=ReadWrite Sb_OpenRead__c=ReadWrite Pricebook2=ReadSelect Sb_Private__c=Private"
+    }
+  ],
+  "exception": null
+}

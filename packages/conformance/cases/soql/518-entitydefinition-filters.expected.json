@@ -1,0 +1,173 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Account' => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'account' => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'SB_OPEN__C' => 1 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Sb_Nothing__c' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Sb_Open' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = '' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = null => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Open__c', 'Contact', 'Account', 'Nothing', 'account') => 3 Account Contact Sb_Open__c"
+    },
+    {
+      "line": 8,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN () ! System.QueryException: unexpected token: 'QualifiedApiName IN ()'"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Account' OR QualifiedApiName = 'Contact' => 2 Account Contact"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Account' AND (KeyPrefix = '001' OR KeyPrefix = '003') => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Account' AND QualifiedApiName = 'Contact' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId = 'Account' => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId IN ('Contact', 'account') => 2 Contact Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId = 'Sb_Open__c' => 1 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId = '001' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NamespacePrefix = null AND QualifiedApiName = 'Account' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NamespacePrefix = '' AND QualifiedApiName = 'Account' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NamespacePrefix != 'btcdev' AND QualifiedApiName = 'Account' => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "IsCustomizable = false AND QualifiedApiName IN ('Account', 'ApexClass') => 1 ApexClass"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "PublisherId = '<local>' AND QualifiedApiName = 'Sb_Open__c' => 1 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "PublisherId = 'System' AND QualifiedApiName = 'Account' => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Publisher.Name = '<local>' AND QualifiedApiName = 'Sb_Open__c' => 1 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Id = null AND QualifiedApiName = 'Account' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'AsyncResult__c' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'btcdev__AsyncResult__c' => 1 btcdev__AsyncResult__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Sb_Open__Share' => 0 "
+    },
+    {
+      "line": 44,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 45,
+      "level": "DEBUG",
+      "message": "2"
+    },
+    {
+      "line": 46,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 47,
+      "level": "DEBUG",
+      "message": "1"
+    },
+    {
+      "line": 49,
+      "level": "DEBUG",
+      "message": "01I 15"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "Sb_Open__c"
+    }
+  ],
+  "exception": null
+}

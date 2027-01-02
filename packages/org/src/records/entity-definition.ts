@@ -6,6 +6,8 @@ import type { OrgRun } from './run/run-state.ts';
 
 export const ENTITY_DEFINITION = 'EntityDefinition';
 
+export const ENTITY_QUERY_MORE = 'EntityDefinition does not support queryMore(), use LIMIT to restrict the results to a single batch';
+
 export const isEntityLookup = (f: FieldDescribe): boolean => f.referenceTo?.length === 1 && f.referenceTo[0] === ENTITY_DEFINITION;
 
 const isCustomObject = (name: string): boolean => /__[ce]$/i.test(name);

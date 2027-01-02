@@ -1,0 +1,193 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND DeveloperName = 'lead' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND DeveloperName != 'lead' => 2 Account Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND DeveloperName IN ('lead', 'x') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND DeveloperName NOT IN ('lead', 'x') => 2 Account Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND Label = 'lead' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND Label != 'lead' => 2 Account Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND Label IN ('lead', 'x') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND Label NOT IN ('lead', 'x') => 2 Account Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND MasterLabel = 'lead' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND MasterLabel != 'lead' => 2 Account Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND MasterLabel IN ('lead', 'x') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND MasterLabel NOT IN ('lead', 'x') => 2 Account Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND PluralLabel = 'leads' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND PluralLabel != 'leads' => 2 Account Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND PluralLabel IN ('leads', 'x') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND PluralLabel NOT IN ('leads', 'x') => 2 Account Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND KeyPrefix = '00q' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND KeyPrefix != '00q' => 2 Account Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND KeyPrefix IN ('00q', 'x') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND KeyPrefix NOT IN ('00q', 'x') => 2 Account Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'btcdev__AsyncResult__c') AND NamespacePrefix = 'BTCDEV' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'btcdev__AsyncResult__c') AND NamespacePrefix != 'BTCDEV' => 2 Account btcdev__AsyncResult__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'btcdev__AsyncResult__c') AND NamespacePrefix IN ('BTCDEV', 'x') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'btcdev__AsyncResult__c') AND NamespacePrefix NOT IN ('BTCDEV', 'x') => 2 Account btcdev__AsyncResult__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND DurableId = 'lead' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND DurableId != 'lead' => 2 Account Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND DurableId IN ('lead', 'x') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Account', 'Lead') AND DurableId NOT IN ('lead', 'x') => 2 Account Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName != 'account' AND DeveloperName = 'Account' => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName NOT IN ('account') AND DeveloperName = 'Account' => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName NOT IN ('ACCOUNT', 'x') AND DeveloperName IN ('Account', 'Lead') => 2 Account Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DeveloperName IN ('Lead', null) => 1 Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DeveloperName IN (null) => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NamespacePrefix IN ('btcdev', null) AND QualifiedApiName IN ('Account', 'btcdev__AsyncResult__c') => 1 btcdev__AsyncResult__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NamespacePrefix IN (null) AND QualifiedApiName IN ('Account', 'btcdev__AsyncResult__c') => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NamespacePrefix NOT IN ('btcdev', null) AND QualifiedApiName IN ('Account', 'btcdev__AsyncResult__c') => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DeveloperName NOT IN ('Lead', null) AND QualifiedApiName IN ('Account', 'Lead') => 1 Account"
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,173 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'Sb_Open%' => 5 Sb_Open__c Sb_Open__ChangeEvent Sb_OpenRead__c Sb_OpenRead__Share Sb_OpenRead__ChangeEvent"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'sb_open__c' => 1 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'SB_OPEN%' => 5 Sb_Open__c Sb_Open__ChangeEvent Sb_OpenRead__c Sb_OpenRead__Share Sb_OpenRead__ChangeEvent"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE '%pen__c' => 1 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DeveloperName LIKE 'sb_open%' => 5 Sb_Open__c Sb_Open__ChangeEvent Sb_OpenRead__c Sb_OpenRead__Share Sb_OpenRead__ChangeEvent"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'Nothing%' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'Sb_Open%' ORDER BY QualifiedApiName => 5 Sb_Open__c Sb_Open__ChangeEvent Sb_OpenRead__c Sb_OpenRead__ChangeEvent Sb_OpenRead__Share"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName LIKE 'Sb_Open%' ORDER BY DeveloperName => 5 Sb_Open__c Sb_Open__ChangeEvent Sb_OpenRead__c Sb_OpenRead__Share Sb_OpenRead__ChangeEvent"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName != 'Account' AND DeveloperName = 'Sb_Open' => 1 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName NOT IN ('Account') AND DeveloperName IN ('Sb_Open', 'Account') => 1 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName > 'Sb_Open' AND QualifiedApiName < 'Sb_Open__d' => 5 Sb_Open__c Sb_Open__ChangeEvent Sb_OpenRead__c Sb_OpenRead__Share Sb_OpenRead__ChangeEvent"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "(NOT QualifiedApiName LIKE 'Sb%') AND DeveloperName = 'Account' => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DeveloperName = 'Sb_Open' => 1 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DeveloperName = 'Account' => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DeveloperName = 'AsyncResult' => 1 btcdev__AsyncResult__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DeveloperName IN ('Task', 'Account', 'Lead') => 3 Account Lead Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Label = 'Sb Open' => 1 Sb_Open__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "Label IN ('Task', 'Account', 'Lead') => 3 Account Lead Task"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "MasterLabel = 'Account' => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "PluralLabel = 'Accounts' => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "KeyPrefix = '001' => 1 Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "KeyPrefix IN ('00Q', '001', '003') => 3 Account Contact Lead"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NamespacePrefix = 'btcdev' ORDER BY QualifiedApiName => 6 btcdev__AsyncResult__c btcdev__AsyncResult__ChangeEvent btcdev__AsyncResult__Share btcdev__AsyncResultLink__c btcdev__AsyncResultLink__ChangeEvent btcdev__QueueableJobSetting__mdt"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "NamespacePrefix = 'btcdev' ORDER BY QualifiedApiName DESC => 6 btcdev__QueueableJobSetting__mdt btcdev__AsyncResultLink__ChangeEvent btcdev__AsyncResultLink__c btcdev__AsyncResult__Share btcdev__AsyncResult__ChangeEvent btcdev__AsyncResult__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "IsCustomSetting = true AND QualifiedApiName LIKE 'Sb_H%' => 1 Sb_Hier__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "IsCustomSetting = true AND DeveloperName LIKE 'Sb_%' => 2 Sb_Hier__c Sb_List__c"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "InternalSharingModel = 'Private' AND DeveloperName = 'Sb_Private' => 0 "
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName IN ('Sb_Private__ChangeEvent', 'Sb_Private__History', 'Sb_Private__Feed', 'Sb_Hier__Share', 'Sb_Hier__ChangeEvent', 'Sb_List__ChangeEvent', 'Sb_Child__Share', 'Sb_Child__ChangeEvent', 'Sb_Hist__Share', 'Sb_Hist__ChangeEvent', 'Sb_Entity__ChangeEvent', 'Sb_Readonly__Share', 'Sb_Event__ChangeEvent', 'Sb_Open__Feed') => 7 Sb_Child__ChangeEvent Sb_Hier__ChangeEvent Sb_Hist__ChangeEvent Sb_Hist__Share Sb_List__ChangeEvent Sb_Private__ChangeEvent Sb_Readonly__Share"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_OpenRead__Share | Sb_OpenRead__Share | null | 01I21 | 3 | Share: Sb OpenRead | Share: Sb OpenRead | ReadWrite | Read"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "Sb_Open__ChangeEvent | Sb_Open__ChangeEvent | null | 01I27 | 3 | Change Event: Sb Open | Change Event: Sb Open | ReadWrite | ReadWrite"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "btcdev__AsyncResult__c | AsyncResult | btcdev | 01I15 | 3 | Async Result | Async Results | ReadWrite | Private"
+    },
+    {
+      "line": 50,
+      "level": "DEBUG",
+      "message": "0"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": ""
+    }
+  ],
+  "exception": null
+}

@@ -1,0 +1,53 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Task' OR QualifiedApiName = 'account' OR QualifiedApiName = 'Lead' => 3 Lead Task Account"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "KeyPrefix = '701' OR KeyPrefix = '500' OR KeyPrefix = '00Q' OR KeyPrefix = '001' => 4 Campaign Account Lead Case"
+    },
+    {
+      "line": 6,
+      "level": "DEBUG",
+      "message": "DurableId = 'lead' OR DurableId = 'Account' OR DurableId = 'Contact' => 3 Account Contact Lead"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Task' OR QualifiedApiName = 'account' OR QualifiedApiName = 'Lead' => 3 Lead Task Account"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "KeyPrefix = '701' OR KeyPrefix = '500' OR KeyPrefix = '00Q' OR KeyPrefix = '001' => 4 Campaign Account Lead Case"
+    },
+    {
+      "line": 21,
+      "level": "DEBUG",
+      "message": "DurableId = 'lead' OR DurableId = 'Account' OR DurableId = 'Contact' => 3 Account Contact Lead"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "QualifiedApiName = 'Task' OR QualifiedApiName = 'account' OR QualifiedApiName = 'Lead' => 3 Lead Task Account"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "KeyPrefix = '701' OR KeyPrefix = '500' OR KeyPrefix = '00Q' OR KeyPrefix = '001' => 4 Campaign Account Lead Case"
+    },
+    {
+      "line": 36,
+      "level": "DEBUG",
+      "message": "DurableId = 'lead' OR DurableId = 'Account' OR DurableId = 'Contact' => 3 Account Contact Lead"
+    }
+  ],
+  "exception": null
+}

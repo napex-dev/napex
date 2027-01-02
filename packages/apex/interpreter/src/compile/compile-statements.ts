@@ -9,6 +9,7 @@ import { literal, typeOf } from '../operators/literals.ts';
 import { isUncatchable } from '../run/catchable.ts';
 import { isNumber, looseEquals } from '../operators/ops.ts';
 import { instanceCall } from './call-sites.ts';
+import { rowsCode } from './loop-rows.ts';
 import { inOrder, innerBlock, linked } from './compiled.ts';
 import { testCode } from './compile-operators.ts';
 import { converter, slotConverter } from '../types/convert.ts';
@@ -150,7 +151,8 @@ export function throwStmt(b: Build, s: A.ThrowStmt): Exec {
 }
 
 export function forEach(outer: Build, s: A.ForEachStmt): Exec {
-  const iterable = after(after(compileExpr(outer, s.iterable), probeOf(outer, s)), probeOf(outer, loopVariable(s)));
+  const looped = rowsCode(outer, s);
+  const marks = [probeOf(outer, s), probeOf(outer, loopVariable(s))];
   const b = innerBlock(outer);
   const { slot } = b.names.declare(s.name, s.type);
   const conv = converter(s.type.name);
@@ -159,20 +161,37 @@ export function forEach(outer: Build, s: A.ForEachStmt): Exec {
   const hasNext = instanceCall('hasNext', 0, s.loc);
   const next = instanceCall('next', 0, s.loc);
   const nullIsEmpty = s.iterable.kind === 'Call' && s.iterable.name.toLowerCase() === 'getsobjects';
-  return (rt, f) => {
-    const over = iterable(rt, f);
-    if (over === null && nullIsEmpty) return NORMAL;
-    rt.at(s.loc);
-    if (over === null) throw nullPointer();
+  const round = (rt: Run, f: Frame, item: Value): Completion => {
+    f.locals[slot] = conv(rt.program, item);
+    rt.checkStop(s.loc);
+    return body(rt, f);
+  };
+  const each = (rt: Run, f: Frame, over: Exclude<Value, null>): Completion => {
     const it = iterator(rt, over, []);
     if (it === null) throw nullPointer();
     while (truthy(rt, hasNext(rt, it, []))) {
-      f.locals[slot] = conv(rt.program, next(rt, it, []));
-      rt.checkStop(s.loc);
-      const done = body(rt, f);
-      if (done === BREAK) break;
-      if (done === RETURN) return RETURN;
+      const done = round(rt, f, next(rt, it, []));
+      if (done === BREAK || done === RETURN) return done;
       rt.at(s.loc);
+    }
+    return NORMAL;
+  };
+  const inLists = s.type.name.toLowerCase() === 'list';
+  return (rt, f) => {
+    const { rows: over, batches } = looped(rt, f);
+    for (const mark of marks) mark?.(rt);
+    if (over === null && nullIsEmpty) return NORMAL;
+    rt.at(s.loc);
+    if (over === null) throw nullPointer();
+    if (!batches) {
+      if (each(rt, f, over) === RETURN) return RETURN;
+    } else {
+      for (const batch of batches) {
+        const done = inLists ? round(rt, f, batch) : each(rt, f, batch!);
+        if (done === BREAK) break;
+        if (done === RETURN) return RETURN;
+        rt.at(s.loc);
+      }
     }
     f.locals[slot] = null;
     return NORMAL;

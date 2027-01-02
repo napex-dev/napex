@@ -2,7 +2,7 @@
 
 import type { Run } from '../run/run.ts';
 import type * as A from '@napex/apex-parser';
-import { ApexException, NotImplementedError, ref, typeNameOf, fieldApexType, isStored, findChildRelationship, findField, isEventId, findRelationship, isReadOnlyYetSettable, oldCodeSets, checkedId, readFieldAsSource, readParent, relationshipType, setField, setParent, sobjectOf, type FieldDescribe, type SObjectState, type Value, type SObjectDescribe, sobjectFieldValue, sobjectTypeValue, enumConstant } from '@napex/apex-model';
+import { ApexException, NotImplementedError, ref, typeNameOf, fieldApexType, isStored, findChildRelationship, findField, isEventId, findRelationship, isReadOnlyYetSettable, oldCodeSets, checkedId, readFieldAsSource, readParent, relationshipType, setField, setParent, sobjectOf, type FieldDescribe, type SObjectState, type Value, type SObjectDescribe, sobjectFieldValue, sobjectTypeValue, enumConstant, checkComplete } from '@napex/apex-model';
 import type { NativeClass } from '../program/registry.ts';
 import { anyType } from '../program/type-names.ts';
 import { classOf } from '../program/classes.ts';
@@ -118,7 +118,7 @@ function sobjectPlace(rt: Run, s: SObjectState, name: string, loc: A.Loc): Place
     const get = () => {
       const slot = s.children.get(key);
       if (!slot) return rt.context(loc).construct({ name: 'List', args: [{ name: child.childSObject, args: [] }] }, []);
-      if (s.incompleteChildren?.has(key)) throw new ApexException('System.QueryException', 'Aggregate query has too many rows for direct assignment, use FOR loop');
+      checkComplete(s, key, loc);
       return slot.value;
     };
     const set = () => {

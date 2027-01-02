@@ -29,6 +29,7 @@ Moving a count before the operation, or counting inside an engine used by anothe
    - A query is 1, counted once it has run: one the org refuses (bad field or object) is not. Rows are
      the records returned, a child subquery's included; COUNT() is always 1 row; an aggregate query is
      its result rows (groups); parent fields add none. Database.query and countQuery count the same.
+     A for loop over a query counts its rows batch by batch, and no child rows that are at hand (0254).
    - A query locator (Database.getQueryLocator, with a string or a [SELECT] list) is 1 query, counted once it has
      run, but no query rows: its rows are Limits.getQueryLocatorRows instead (0 for an empty result), added up
      in the context like the other counts (case limits/012, tests/Tst_LimitsMore).

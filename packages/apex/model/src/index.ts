@@ -8,6 +8,7 @@ export * from './namespaces.ts';
 export * from './sobject-schema.ts';
 export * from './unbuilt-automations.ts';
 export * from './left-out.ts';
+export * from './later-children.ts';
 export * from './sobjects.ts';
 export * from './ids.ts';
 export * from './query.ts';

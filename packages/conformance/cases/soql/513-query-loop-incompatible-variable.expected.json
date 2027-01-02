@@ -1,0 +1,58 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 7,
+      "level": "EXCEPTION",
+      "message": "System.QueryException: Dynamic query yields incompatible SObject type Account for loop variable of type List<Contact>"
+    },
+    {
+      "line": 14,
+      "level": "EXCEPTION",
+      "message": "System.QueryException: Dynamic query yields incompatible SObject type Account for loop variable of type List<Contact>"
+    },
+    {
+      "line": 21,
+      "level": "EXCEPTION",
+      "message": "System.QueryException: Dynamic query yields incompatible SObject type Account for loop variable of type Contact"
+    },
+    {
+      "line": 29,
+      "level": "DEBUG",
+      "message": "looped"
+    },
+    {
+      "line": 35,
+      "level": "EXCEPTION",
+      "message": "System.QueryException: Dynamic query yields incompatible SObject type AggregateResult for loop variable of type List<Account>"
+    },
+    {
+      "line": 42,
+      "level": "EXCEPTION",
+      "message": "System.QueryException: Dynamic query yields incompatible SObject type Account for loop variable of type List<AggregateResult>"
+    },
+    {
+      "line": 52,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: use countQuery() for [select count()...] queries"
+    },
+    {
+      "line": 59,
+      "level": "DEBUG",
+      "message": "caught System.QueryException: use countQuery() for [select count()...] queries"
+    },
+    {
+      "line": 64,
+      "level": "EXCEPTION",
+      "message": "System.QueryException: Dynamic query yields incompatible SObject type Contact for loop variable of type List<Case>"
+    },
+    {
+      "line": 72,
+      "level": "EXCEPTION",
+      "message": "System.QueryException: Dynamic query yields incompatible SObject type Contact for loop variable of type Case"
+    }
+  ],
+  "exception": null
+}

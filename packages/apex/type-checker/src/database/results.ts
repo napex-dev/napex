@@ -71,10 +71,34 @@ function iteratedProblem(ck: Checker, from: Named, variable: StaticType): string
   return `Invalid loop variable type expected ${shownType(ck, element)} was ${shownType(ck, variable)}`;
 }
 
+function isDatabaseCall(ck: Checker, e: A.Expr, method: string): boolean {
+  if (e.kind !== 'Call' || e.name.toLowerCase() !== method || !e.target) return false;
+  const chosen = ck.choices.get(e);
+  if (chosen && 'returnType' in chosen) return false;
+  const { target } = e;
+  const named = target.kind === 'Dot' && target.target.kind === 'Name' && target.target.name.toLowerCase() === 'system' ? target.name : target.kind === 'Name' ? target.name : '';
+  return named.toLowerCase() === 'database';
+}
+
+function takesRecords(variable: Named): boolean {
+  const item = itemOf(variable, 'List') ?? variable;
+  return item.kind !== 'named' || !!item.sobject || isNamed(item, 'SObject') || isNamed(item, 'AggregateResult');
+}
+
+function holdsItsType(ck: Checker, e: A.Expr): boolean {
+  if (e.kind === 'Cast' || e.kind === 'Conditional' || declaredByUser(ck, e) || isDatabaseCall(ck, e, 'querywithbinds')) return true;
+  const decision = e.kind === 'Call' && e.name.toLowerCase() === 'getrecords' && e.target ? ck.types.get(e.target) : undefined;
+  return !!decision && isNamed(decision, 'SObjectAccessDecision');
+}
+
 export function refuseLoop(ck: Checker, iterable: A.Expr, from: StaticType, variable: StaticType, loc: A.Loc) {
   const queried = queryResult(ck, iterable);
-  const type = queried ?? from;
-  if (type.kind !== 'named' || (!queried && !declaredByUser(ck, iterable))) return;
+  if (!queried && variable.kind === 'named' && isDatabaseCall(ck, iterable, 'query')) {
+    if (!takesRecords(variable)) ck.report('Loop variable must be a generic SObject or List or a concrete SObject or List.', loc);
+    return;
+  }
+  const type = queried ?? (iterable.kind === 'Conditional' ? queryResult(ck, iterable.then) : undefined) ?? from;
+  if (type.kind !== 'named' || (!queried && !holdsItsType(ck, iterable))) return;
   const problem = !queried ? iteratedProblem(ck, type, variable) : variable.kind === 'named' ? loopProblem(ck, iterable, type, variable) : undefined;
   if (problem) ck.report(problem, loc);
 }

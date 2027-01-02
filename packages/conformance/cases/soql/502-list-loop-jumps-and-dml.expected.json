@@ -1,0 +1,113 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 10,
+      "level": "DEBUG",
+      "message": "break 2"
+    },
+    {
+      "line": 16,
+      "level": "DEBUG",
+      "message": "continue 250"
+    },
+    {
+      "line": 19,
+      "level": "DEBUG",
+      "message": "kept 3 200 50 false"
+    },
+    {
+      "line": 28,
+      "level": "DEBUG",
+      "message": "changed lists (200, 200, 50)"
+    },
+    {
+      "line": 34,
+      "level": "DEBUG",
+      "message": "updates 3 450"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "round 1 200 Sbp000 Normal"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "round 2 200 Sbp200 Normal"
+    },
+    {
+      "line": 42,
+      "level": "DEBUG",
+      "message": "round 3 50 Sbp400 High"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "row 1 Sbp000 High"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "row 51 Sbp050 High"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "row 101 Sbp100 High"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "row 151 Sbp150 High"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "row 201 Sbp200 Low"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "row 251 Sbp250 Low"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "row 301 Sbp300 Low"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "row 351 Sbp350 Low"
+    },
+    {
+      "line": 51,
+      "level": "DEBUG",
+      "message": "row 401 Sbp400 Low"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "deleting round 1 200 Sbp000"
+    },
+    {
+      "line": 57,
+      "level": "DEBUG",
+      "message": "deleting round 2 200 Sbp200"
+    },
+    {
+      "line": 63,
+      "level": "DEBUG",
+      "message": "left 0"
+    },
+    {
+      "line": 67,
+      "level": "DEBUG",
+      "message": "System.NullPointerException: Argument 1 cannot be null"
+    }
+  ],
+  "exception": null
+}

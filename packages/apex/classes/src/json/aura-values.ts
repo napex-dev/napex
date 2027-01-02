@@ -24,7 +24,7 @@ import {
   type ApexType,
   type NativeContext,
   type SObjectState,
-  type Value,
+  type Value, refusePartialChildren
 } from '@napex/apex-model';
 import { parse } from '@napex/apex-values';
 import { parseDecimal, typed, untyped } from './json-typed.ts';
@@ -92,6 +92,7 @@ export function toAuraJson(ctx: NativeContext, v: Value, path = new Set<ApexObje
 }
 
 function recordJson(ctx: NativeContext, s: SObjectState, next: (v: Value) => AuraJson): AuraJson {
+  refusePartialChildren(s, 'the value a component gets', ctx.loc);
   const out: { [key: string]: AuraJson } = {};
   for (const slot of [...orderedFields(s), ...s.parents.values()]) {
     const value = next(slot.value);

@@ -1,6 +1,7 @@
 // The contract of native classes: each is registered on the Registry and asks the running program through NativeContext.
 import type { ApexException, SourceLoc, TriggerChain } from './errors.ts';
 import type { ApexObject, ApexType, Value } from './values.ts';
+import type { LaterChildren } from './later-children.ts';
 import type { SObjectDescribe, SObjectLookup } from './sobject-schema.ts';
 import type { Query } from './query.ts';
 import type { SoslSearch } from './sosl.ts';
@@ -15,11 +16,22 @@ export interface NativeClasses {
 export interface Registry {
   defineClass(name: string, def: NativeClassDef): void;
   defineQueryEngine(engine: (ctx: NativeContext, query: Query) => Value): void;
+  defineQueryLoop(loop: QueryLoop): void;
   defineSearchEngine(engine: (ctx: NativeContext, search: SoslSearch) => Value): void;
   defineStatementHooks(hooks: StatementHooks): void;
   defineHeapLimit(limit: (ctx: NativeContext) => number): void;
   defineEmailRenderer(renderer: (ctx: NativeContext, templateId: string | null, whoId: string | null, whatId: string | null) => RenderedEmail): void;
 }
+
+export type QueryLoop = (ctx: NativeContext, rows: Value, over: LoopedRows, variable: ApexType) => LoopBatches | undefined;
+
+export interface LoopedRows {
+  source: 'query' | 'children';
+  dynamic: boolean;
+  later?: LaterChildren;
+}
+
+export type LoopBatches = Iterable<Value>;
 
 export type LoggedEmail = {
   addresses: string[];

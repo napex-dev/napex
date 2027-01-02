@@ -867,7 +867,7 @@
  },
  "apex-recipes": {
   "total": 319,
-  "pass": 262,
+  "pass": 263,
   "open": {
    "BasicDataWeaveInApexRecipes_Tests": "none pass",
    "CanTheUser_Tests": [
@@ -913,9 +913,6 @@
     "testEventPublishCallbackFailure",
     "testEventPublishCallbackSuccess",
     "testEventPublishNegativeMinAccessUser"
-   ],
-   "SOQLRecipes_Tests": [
-    "testGetChunksOfLargeNumbersOfRecords"
    ],
    "Safely_Tests": [
     "testDoQueryThrowsRemovedFieldsException",

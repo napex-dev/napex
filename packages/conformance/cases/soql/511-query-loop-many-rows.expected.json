@@ -1,0 +1,43 @@
+{
+  "apiVersion": "68.0",
+  "compiled": true,
+  "compileProblem": null,
+  "debug": [
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "record 1 200"
+    },
+    {
+      "line": 12,
+      "level": "DEBUG",
+      "message": "record 201 2300"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "list 1 200 400"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "list 2 200 600"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "list 3 200 800"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "list 11 200 2300"
+    },
+    {
+      "line": 18,
+      "level": "DEBUG",
+      "message": "list 12 100 2300"
+    }
+  ],
+  "exception": null
+}

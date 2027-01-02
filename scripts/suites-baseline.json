@@ -273,11 +273,8 @@
  },
  "kerndx": {
   "total": 6882,
-  "pass": 6524,
+  "pass": 6617,
   "open": {
-   "API_Base_TEST": [
-    "shouldCompleteASynchronousInboundSaveOfALongestSecretBearingJsonRequest"
-   ],
    "API_Outbound_TEST": [
     "shouldNotResendAfterASuccessfulResponseUnlessTheRequestIsSafeToRepeat",
     "shouldNotScheduleARetryForAFailureTheStrategyDenylists",
@@ -309,18 +306,13 @@
    ],
    "CTRL_ExecuteSearch_TEST": "none pass",
    "CTRL_HealthCheck_TEST": [
-    "repairRestoresTheConfiguredIntervalWhenPlatformJobsAreMissingAndTheJobRunnerRowNamesIt",
-    "shouldWarnWhenAMaskingTargetNamesACallerClassOnAnotherObject"
+    "repairRestoresTheConfiguredIntervalWhenPlatformJobsAreMissingAndTheJobRunnerRowNamesIt"
    ],
    "CTRL_LogConsole_TEST": [
     "shouldFilterOffsetBearingCustomRangeByAbsoluteInstant"
    ],
    "CTRL_MaskingAdvisor_TEST": [
-    "describeFieldsShowsTheRuleOfADeployedTargetOnTheFieldItNames",
-    "getOrgPostureInventoryResolvesObjectIdentityViaSelectorSeams",
-    "getOrgPostureSummaryCountsCallerClassOnAStandardObject",
-    "listObjectsReturnsSelectableObjectOptions",
-    "shouldShowTheTargetOnItsFieldWhenFieldDetailsCannotBeRead"
+    "describeFieldsShowsTheRuleOfADeployedTargetOnTheFieldItNames"
    ],
    "CTRL_RetryApiIssueBulkRetry_TEST": [
     "shouldStopBeforeTheCpuTimeRunsOut"
@@ -438,16 +430,11 @@
     "bypassSharingAloneRefusesTheUserFieldsOfTheNameRecordForAMinimumAccessUser"
    ],
    "QRY_Builder_TEST": [
-    "calendarMonthBucketsUnderUserModeReturnBuckets",
     "countKeepsTheDataCategoryFilter",
-    "dateBucketReportReturnsCountsPerCalendarMonth",
-    "dayOnlyBucketReadsBackAsDate",
-    "distinctCalendarMonthsReadBackWithoutAggregate",
     "getPageGuardCountsOnlyTheRowsInScope",
     "havingCountListAboveIntegerRangeThrowsQueryException",
     "proximityConditionExecutesAsValidSoql",
-    "shouldKeepTheQueryTextForDistanceCoordinatesInEveryNumberForm",
-    "shouldKeepTheQueryTextForReleasedFieldNameShapes"
+    "shouldKeepTheQueryTextForDistanceCoordinatesInEveryNumberForm"
    ],
    "QRY_Engine_TEST": [
     "shouldKeepABypassedCachedReadThatDependsOnTheUserPerUser",
@@ -467,11 +454,6 @@
    "SEL_CustomPermission_TEST": [
     "realGroupAssignmentGrantsPermissionHeldByItsPermissionSet"
    ],
-   "SEL_EntityDefinition_TEST": [
-    "findSelectableObjectsExcludesNonTriggerableObjects",
-    "findSelectableObjectsQueriesNamespacePrefix",
-    "findSelectableObjectsReturnsCustomizableObjects"
-   ],
    "SEL_FieldDefinition_TEST": [
     "findByDurableIdsReturnsTheFieldForAUserWithoutAccessToItsObject",
     "findByDurableIdsReturnsTheFieldWithTheNameOfItsObject",
@@ -483,10 +465,8 @@
     "findUltimateParentsHandlesInaccessibleParentDueToSharingBulk"
    ],
    "SEL_MaskingTarget_TEST": [
-    "findAllForSObjectTypeLoadsShippedConfigurationViaProductionPath",
     "shouldFindNoFieldNameForATargetWithoutAFieldDurableId",
-    "shouldFindTheFieldNameOfATargetThatStoresTheFieldDurableId",
-    "shouldShipAJwtTargetOnApiCallAndApiIssue"
+    "shouldFindTheFieldNameOfATargetThatStoresTheFieldDurableId"
    ],
    "SEL_ValidationRules_TEST": [
     "cacheOverrideAllowsInjectedRules",
@@ -604,41 +584,11 @@
     "caseContextHandlesAllScenarios"
    ],
    "UTIL_FrameworkMasker_TEST": [
-    "shouldCompleteOnEveryHostileCardShape",
     "shouldFailMaskingWhenTheFieldATargetNamesCannotBeFound",
-    "shouldFallBackWhenJsonKeyBatchParseFails",
-    "shouldIdentifyEveryShippedLogEventTargetAsALogEntryTarget",
-    "shouldIdentifyTheShippedLogEventTargetsWhenTheSelectorFallsBackToAQuery",
-    "shouldKeepTheSecondObjectWhenTheFirstHoldsASecret",
-    "shouldLeaveTheSpacedDigitShapesUnchangedThroughTheTextPass",
-    "shouldMarkJsonJustOverTheLineInASynchronousTransaction",
     "shouldMarkTheWholeValueWhenAFullStopFollowsTheSecretText",
-    "shouldMaskALongEscapedKeyAcrossAPieceEndOverTheLineInASynchronousTransaction",
-    "shouldMaskAMatchThatStartsJustBeforeAPieceEnd",
-    "shouldMaskANumberUnderASecretKeyInAValueThatStartsLikeJsonWithTrailingText",
     "shouldMaskASecretWhenSpacesAroundItsColonStayBelowTheReadLength",
-    "shouldMaskAndNotMarkAValueWithANumberTooLargeToCopy",
-    "shouldMaskBrokenJsonAboveTheStructureLineWhenTheRuleHasAMinimumLength",
-    "shouldMaskEveryScalarSecretWhenAValueTakesTheTextPass",
-    "shouldMaskEveryTokenInALongestPlainTextValue",
-    "shouldMaskSecretKeysWrittenWithEscapesOverTheLineInASynchronousTransaction",
-    "shouldMaskShortBrokenJsonWhenTheRuleHasAMinimumLength",
-    "shouldMaskTheCardInsideAFullLengthSpacedDigitWall",
     "shouldMaskTheFieldADeployedTargetNames",
-    "shouldMaskTheFieldADeployedTargetNamesWhenTheSelectorFallsBackToAQuery",
-    "shouldNotFailTheRuleForANumberTooLargeToCopy",
-    "shouldNotReturnASecretWhenSpacesAfterItsColonRunPastTheReadLength",
-    "shouldNotReturnASecretWhenSpacesBeforeItsColonRunPastTheReadLength",
-    "shouldSaveAValueWithANumberTooLargeToCopyMaskedUnderBlockDml",
-    "shouldSendBrokenJsonToTheTextPass",
-    "shouldSendTextThatIsNotJsonToTheTextPass",
-    "shouldStoreNoSecretFromAShortValueWithoutAJsonOutlineWhenTheRuleHasAMinimumLength",
-    "shouldStoreNoSecretFromAValueAfterAList",
-    "shouldStoreNoSecretFromAnObjectAfterAValueAboveTheStructureLine",
-    "shouldStoreNoSecretFromTheSecondOfTwoObjects",
-    "shouldStoreNoSecretFromTwoObjectsWithNothingBetweenThem",
-    "shouldStoreNoSecretFromTwoShortObjectsWhenTheRuleHasAMinimumLength",
-    "shouldWriteNoWarningWhenARuleFailsOnADeployedLogEventTarget"
+    "shouldMaskTheFieldADeployedTargetNamesWhenTheSelectorFallsBackToAQuery"
    ],
    "UTIL_Retry_TEST": [
     "shouldMatchAnExceptionByItsExactTypeNameOnly",
@@ -661,8 +611,7 @@
     "shouldRefuseAPathToAnObjectTheUserCannotRead"
    ],
    "UTIL_ScheduledJobRunner_TEST": [
-    "aStampWriteThatFailsForAUserWhoCannotCallOffTheRunThrowsSoTheCheckRollsBack",
-    "aThrowingJobRecordsFailedWithNoReasonAndAMaskedErrorEntry"
+    "aStampWriteThatFailsForAUserWhoCannotCallOffTheRunThrowsSoTheCheckRollsBack"
    ],
    "UTIL_SessionEncryption_TEST": [
     "shouldReportAvailability",
@@ -674,55 +623,9 @@
     "shareDeletionProcessorShouldDeleteShares"
    ],
    "UTIL_String_TEST": [
-    "maskJsonKeysShouldEscapeDollarSignInReplacementFallback",
-    "maskJsonKeysShouldFallBackToRegexOnParseFailure",
-    "maskJsonKeysShouldHandleNullReplacementInFallback",
-    "shouldFindAMatchCutByThePieceEndWholeInTheNextPiece",
-    "shouldGiveTheFailureMarkerForABackslashAnchorOnALongValue",
     "shouldGiveTheFailureMarkerForAnAnchorInLineModeOrCommentsMode",
     "shouldGiveTheFailureMarkerWhenAnEscapeLeavesTheAnchorStanding",
-    "shouldKeepTheSecondObjectWhenTheFirstHoldsASecret",
-    "shouldLeaveACardEndingAtThePieceEndAndFollowedByALetterAlone",
-    "shouldLeaveAKeyWithoutAColonAtTheEndOfTheValueAlone",
-    "shouldLeaveALongDigitRunThatCrossesThePieceEndAlone",
-    "shouldLeaveAnOrdinaryKeyBeforeLongSpacesAlone",
-    "shouldMarkALongSecretOfEscapedQuotesInsteadOfEndingTheTransaction",
-    "shouldMarkALongSecretOfPlainLettersInsteadOfEndingTheTransaction",
-    "shouldMarkAPairWhoseSpacesRunPastTheReadLength",
-    "shouldMarkASecretOfLettersAndEscapedQuotesLongerThanOneRead",
-    "shouldMarkASecretTooLongToReadInOneTryInsteadOfEndingTheTransaction",
-    "shouldMarkTheWholeValueWhenASecretStringIsUnterminated",
-    "shouldMaskACardSpanningASliceBoundary",
-    "shouldMaskALongEscapedKeyThatCrossesTheEndOfAPiece",
-    "shouldMaskALongStringSecretWithoutHittingTheRegexLimit",
-    "shouldMaskANumberSecretInTheTextPass",
-    "shouldMaskANumberUnderASecretKeyInTheTextSearch",
-    "shouldMaskASecretInAValueAfterAList",
-    "shouldMaskASecretInAnObjectAfterAValueAboveTheStructureLine",
-    "shouldMaskASecretInPairsAfterTheFirstObject",
-    "shouldMaskASecretInTheSecondOfTwoObjects",
-    "shouldMaskASecretInTwoObjectsWithNothingBetweenThem",
-    "shouldMaskASecretKeyWrittenWithEscapesInTheTextSearch",
-    "shouldMaskASecretOfLettersAndEscapedQuotesThatFitsInOneRead",
-    "shouldMaskASecretWhenSpacesAfterItsKeyCrossTheEndOfAPiece",
-    "shouldMaskASecretWhoseValueCrossesTheEndOfAPiece",
-    "shouldMaskAStringSecretWithAnEscapedQuoteWhole",
-    "shouldMaskATokenThatCrossesTheEndOfTheFirstPieceOnce",
-    "shouldMaskAValueAboveTheStructureLineThatHoldsANumberTooLargeToCopy",
-    "shouldMaskBooleanAndNullSecretsInTheTextPass",
-    "shouldMaskRepeatedKeysInTheTextPass",
-    "shouldMaskTheSecretsOfTwoObjectsWrittenOneAfterTheOther",
-    "shouldMaskTokensAtTheStartMiddleAndEndOfALongestValue",
-    "shouldMatchOneReplaceAllAtEveryOffsetAroundAPieceEnd",
-    "shouldMatchOneReplaceAllWhenACutMatchHidesAnEarlierStart",
-    "shouldNotReadAnEscapedQuoteAtThePieceStartAsAKey",
-    "shouldReturnAWallOfOrdinaryPairsUnchanged",
-    "shouldReturnAWallOfQuotesUnchanged",
-    "shouldSendBrokenJsonAboveTheLineToTheTextSearch",
-    "shouldSendJsonCutInsideATextValueToTheTextSearch",
-    "shouldSendJsonCutInsideAnObjectToTheTextSearch",
-    "shouldTolerateWhitespaceAroundTheColon",
-    "shouldWriteGroupReferencesInALongValueAsOneSearchDoes"
+    "shouldSendJsonCutInsideAnObjectToTheTextSearch"
    ],
    "UTIL_System_TEST": [
     "getRuntimeTypeNameReturnsSelectOptionType",
